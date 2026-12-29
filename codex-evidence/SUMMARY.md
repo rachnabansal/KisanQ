@@ -1,5 +1,11 @@
 # KisanQ evidence manifest
 
+## Phase 3 · UI and navigation · main · 572b8be
+
+[Annotated screenshot gallery](stages/03-build.md#phase-3) · [Test output](verification/ui-checks.txt) · [Playwright workflow](../frontend/e2e/navigation.spec.ts)
+
+Stages 3–6 and 8 cover six routes, three UI languages and five widths. Captures use synthetic data. No public app hosting is implied by GitHub publication.
+
 ## Hosted milestone · main · fb0103ab8d48c90a7a745ebac5b8be6e5bdd5446
 
 | Challenge criterion | Weight | Evidence and limits |
@@ -35,7 +41,7 @@ Branch main · tested source `762d82d5cada75ef42f3bda0c97897d604d1db16`. The evi
 ## Release checklist
 
 - [x] Check local revision, ignored environment files, evidence links and logs.
-- [ ] Capture annotated screenshots. None included yet.
+- [x] Review and caption five desktop and mobile screenshots.
 - [x] Connect hosted Supabase, seed demo data and verify public reads and anonymous denials.
 - [ ] Verify authenticated sessions, Realtime event delivery and concurrent bookings.
 - [ ] Check the [public repository](https://github.com/rachnabansal/KisanQ) against the submitted release. No public app deployment yet.

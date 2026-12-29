@@ -1,6 +1,8 @@
 # KisanQ
 
-A farmer procurement platform in early development. The starter screen checks FastAPI connectivity. No external account is needed for this check.
+A multilingual farmer procurement preview. Choose a workspace or search for a centre. The role dashboards use sample data and work without an account. Centre search requires the configured Supabase backend. [See the walkthrough](codex-evidence/stages/03-build.md#phase-3).
+
+![KisanQ landing page](codex-evidence/verification/ui/home.png)
 
 ## Local development
 
@@ -22,7 +24,9 @@ npm.cmd ci
 npm.cmd run dev
 ```
 
-Open http://localhost:5173 and look for “API connected”. Vite proxies /api to port 8000. API docs are at http://127.0.0.1:8000/docs. Production hosting will need an equivalent /api route.
+Open http://localhost:5173 and select Centres to check connectivity. Vite proxies /api to port 8000. API docs are at http://127.0.0.1:8000/docs. Production hosting will need an equivalent /api route.
+
+For the UI tests run `npm.cmd run build` then `npm.cmd run test:ui` in frontend with Chrome installed. The tests provide a local directory fixture.
 
 ## Layout
 
