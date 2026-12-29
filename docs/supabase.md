@@ -1,0 +1,10 @@
+# KisanQ development database
+
+1. Use an empty Supabase development project. In its SQL editor run [001_kisanq.sql](../database/migrations/001_kisanq.sql) once, then [demo.sql](../database/seeds/demo.sql) for synthetic data. The seed creates tomorrow's slots in India time. Repeating it on the same day skips duplicates.
+2. Copy missing .env files from the respective .env.example. Set SUPABASE_URL and SUPABASE_PUBLISHABLE_KEY in backend/.env and VITE_SUPABASE_URL and VITE_SUPABASE_PUBLISHABLE_KEY in frontend/.env to the same project URL and publishable key. Never use a secret or service role key here.
+3. Restart both servers per README. GET /api/v1/centres should list Mandya and Mysuru demo centres. The browser reads through FastAPI. The separate JS client is reserved for sign-in and subscriptions.
+4. Before release, verify real sessions for two farmers and two centres, concurrent bookings, and Realtime delivery. Check that supabase_realtime includes queue_tokens, payments and procurements.
+
+Auth users have one profile. Operators belong to one centre. Only trusted administrators should assign roles. Public access covers active centres and crops. Signed-in farmers can create their profile and call book_slot(p_slot,p_quantity_kg). Use this function for all bookings to serialize capacity checks. Operators have centre-scoped booking reads. Operational writes and cancellations are deferred. Each booking has one token, optional procurement and one payment record. Rates are in INR/kg. Queue events are recorded automatically.
+
+Run npm.cmd ci then npm.cmd test in database for disposable PostgreSQL tests with mocked Auth. These tests cannot validate hosted Auth or network delivery. For rollback discard the disposable test instance. For a hosted project preserve a backup before migration and restore into a separate project if needed. Reverting code does not undo SQL.

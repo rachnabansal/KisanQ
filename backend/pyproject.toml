@@ -1,0 +1,18 @@
+[project]
+name = "kisanq-api"
+version = "0.1.0"
+requires-python = ">=3.13"
+dependencies = [
+    "fastapi",
+    "uvicorn",
+    "pydantic-settings",
+    "supabase",
+    "httpx>=0.28.1",
+]
+
+[dependency-groups]
+dev = [
+    "pytest",
+    "httpx2>=2.18.4",
+]
+ml = ["pandas", "scikit-learn"]
