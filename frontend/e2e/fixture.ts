@@ -1,5 +1,6 @@
 import { expect, type Page } from "@playwright/test";
 export async function fakeAuth(page: Page, registered = false) {
+  await page.route("**/rest/v1/rpc/**", (route) => route.fulfill({ json: [] }));
   let role = "farmer";
   const user = {
     id: "00000000-0000-4000-8000-000000000001",

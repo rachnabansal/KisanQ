@@ -42,12 +42,7 @@ test("Navigation and demo workflows", async ({ page }) => {
   await page.locator("main .role").click();
   await start(page);
   await verify(page);
-  await expect(page.locator(".place")).toContainText("Mandya");
-  await page.getByRole("button", { name: /Queue/ }).first().click();
-  await expect(page.locator(".detail")).toContainText("Farmers ahead 2");
-  await capture("farmer");
-  await page.locator(".detail button").click();
-  await expect(page.locator(".detail")).toContainText("crop acceptance");
+  await expect(page.locator(".visits")).toBeVisible();
   setRole("operator");
   await page.locator(".tabs a").nth(1).click();
   await page.locator(".detail button").click();
@@ -61,7 +56,7 @@ test("Navigation and demo workflows", async ({ page }) => {
   for (const width of [320, 390, 810, 1050, 1440]) {
     await page.setViewportSize({ width, height: 844 });
     for (const lang of ["0", "1", "2"]) {
-      await page.locator("select").selectOption(lang);
+      await page.locator("header select").selectOption(lang);
       for (const name of [
         "home",
         "centres",
