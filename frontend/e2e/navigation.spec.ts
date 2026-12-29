@@ -49,6 +49,8 @@ test("Navigation and demo workflows", async ({ page }) => {
       json: { code: "PGRST202", message: "Missing function" },
     }),
   );
+  await page.getByRole("button", { name: "Procurement & payments" }).click();
+  await expect(page.locator(".ledger")).toContainText("No matching visits");
   setRole("operator");
   await page.locator(".tabs a").nth(1).click();
   await expect(page.locator(".queue")).toContainText("Queue setup pending");

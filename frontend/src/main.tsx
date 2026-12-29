@@ -1,3 +1,7 @@
+import { supabase } from "./lib/supabase";
+const Ledger = lazy(() =>
+  import("./Ledger").then((m) => ({ default: m.Ledger })),
+);
 import { Operator } from "./Queue";
 import { lazy, Suspense } from "react";
 const Visits = lazy(() =>
@@ -32,6 +36,7 @@ type Centre = { id: string; name: string; district: string; state: string };
 
 function App() {
   const [page, go] = useState(route);
+  const [history, showHistory] = useState(false);
   const [lang, setLang] = useState(
     Number(localStorage.getItem("language")) || 0,
   );
@@ -86,6 +91,7 @@ function App() {
     void load();
     function change() {
       go(route());
+      showHistory(false);
       toggle(false);
 
       filter("");
@@ -318,52 +324,90 @@ function App() {
               lang={lang}
               t={t}
             >
-              {page === 3 ? (
-                <Suspense fallback={<p role="status">…</p>}>
-                  <Visits initial={initial} t={t} lang={lang} />
-                </Suspense>
-              ) : page === 4 ? (
-                <Operator t={t} />
-              ) : (
-                <>
-                  <h2>{names[page]}</h2>
-                  <small>{demo}</small>
+              <>
+                <nav className="tabs ledgernav">
+                  <button
+                    className={!history ? "btn" : "outline"}
+                    onClick={() => showHistory(false)}
+                  >
+                    {page === 3
+                      ? t("My visits", "मेरी यात्राएँ", "ನನ್ನ ಭೇಟಿಗಳು")
+                      : page === 4
+                        ? t("Queue desk", "कतार प्रबंधन", "ಸರದಿ ನಿರ್ವಹಣೆ")
+                        : t("Overview", "सारांश", "ಸಾರಾಂಶ")}
+                  </button>
+                  <button
+                    className={history ? "btn" : "outline"}
+                    onClick={() => showHistory(true)}
+                  >
+                    {t(
+                      "Procurement & payments",
+                      "खरीद और भुगतान",
+                      "ಖರೀದಿ ಮತ್ತು ಪಾವತಿ",
+                    )}
+                  </button>
+                </nav>
+                {history ? (
+                  <Suspense fallback={<p>…</p>}>
+                    <Ledger
+                      role={
+                        page === 3
+                          ? "farmer"
+                          : page === 4
+                            ? "operator"
+                            : "admin"
+                      }
+                      t={t}
+                      rpc={(name, args) => supabase!.rpc(name, args)}
+                    />
+                  </Suspense>
+                ) : page === 3 ? (
+                  <Suspense fallback={<p role="status">…</p>}>
+                    <Visits initial={initial} t={t} lang={lang} />
+                  </Suspense>
+                ) : page === 4 ? (
+                  <Operator t={t} />
+                ) : (
+                  <>
+                    <h2>{names[page]}</h2>
+                    <small>{demo}</small>
 
-                  <div className="grid3">
-                    {[Ticket, Users, Warehouse].map((Icon, i) => {
-                      const labels = [names[1], farmers, capacity];
-                      const values = [2, 74, 120];
-                      return (
-                        <article key={i} className="card">
-                          <Icon />
-                          <p>{labels[i]}</p>
-                          <h3>{values[i]}</h3>
-                        </article>
-                      );
-                    })}
-                  </div>
-                  <section className="card detail" aria-live="polite">
-                    {
-                      <>
-                        <h3>{capacity}</h3>
-                        {["Mandya", "Mysuru"].map((n, i) => (
-                          <div key={n}>
-                            <div className="row">
-                              {n}
-                              <b>{i ? 42 : 32} / 60</b>
+                    <div className="grid3">
+                      {[Ticket, Users, Warehouse].map((Icon, i) => {
+                        const labels = [names[1], farmers, capacity];
+                        const values = [2, 74, 120];
+                        return (
+                          <article key={i} className="card">
+                            <Icon />
+                            <p>{labels[i]}</p>
+                            <h3>{values[i]}</h3>
+                          </article>
+                        );
+                      })}
+                    </div>
+                    <section className="card detail" aria-live="polite">
+                      {
+                        <>
+                          <h3>{capacity}</h3>
+                          {["Mandya", "Mysuru"].map((n, i) => (
+                            <div key={n}>
+                              <div className="row">
+                                {n}
+                                <b>{i ? 42 : 32} / 60</b>
+                              </div>
+                              <progress
+                                max="60"
+                                value={i ? 42 : 32}
+                                aria-label={n}
+                              />
                             </div>
-                            <progress
-                              max="60"
-                              value={i ? 42 : 32}
-                              aria-label={n}
-                            />
-                          </div>
-                        ))}
-                      </>
-                    }
-                  </section>
-                </>
-              )}
+                          ))}
+                        </>
+                      }
+                    </section>
+                  </>
+                )}
+              </>
             </Account>
           </>
         )}

@@ -816,3 +816,18 @@ button:disabled {
     display: none;
   }
 }
+.ledgernav {
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.ledgernav button {
+  font-size: 14px;
+  padding: 8px 14px;
+  min-height: 44px;
+}
+@media (max-width: 600px) {
+  .ledgernav button {
+    font-size: 13px;
+    padding: 8px;
+  }
+}

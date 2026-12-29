@@ -1,0 +1,225 @@
+.ledger {
+  padding-bottom: 36px;
+}
+.ledger .head,
+.ledger dl div,
+.ledger .amount,
+.controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.ledger .head h2 {
+  margin: 10px 0;
+}
+.ledger button {
+  margin: 0;
+}
+.ledger .filters {
+  justify-content: flex-start;
+  margin: 12px 0;
+}
+.ledger input,
+.ledger select {
+  background: white;
+  width: 100%;
+  border: 1px solid #acbdae;
+  border-radius: 10px;
+  padding: 11px;
+  appearance: auto;
+  font-size: 16px;
+  font-weight: 550;
+}
+.ledger .filters select {
+  width: auto;
+  max-width: 100%;
+}
+.ledger label {
+  display: grid;
+  gap: 6px;
+  font-size: 14px;
+  font-weight: 700;
+  min-width: 0;
+}
+.ledger .fields,
+.records,
+.totals {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin: 18px 0;
+}
+.ledger .totals {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  background: #164932;
+  color: white;
+  padding: 22px;
+  border-radius: 18px;
+}
+.totals b {
+  display: block;
+  font-size: 23px;
+}
+.totals span {
+  color: #e2ebcc;
+  font-size: 14px;
+}
+.ledger .records {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.8fr);
+  align-items: start;
+}
+.records aside {
+  max-height: 640px;
+  overflow: auto;
+  display: grid;
+  gap: 10px;
+}
+.records aside button {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 7px;
+  padding: 17px;
+  text-align: left;
+  border: 1px solid var(--line);
+  border-radius: 15px;
+  background: white;
+}
+.records aside span {
+  grid-column: 1/-1;
+  font-size: 14px;
+  color: #57665c;
+}
+.records aside button[aria-pressed="true"] {
+  background: #eef6e5;
+  border-color: #407940;
+}
+.records em {
+  color: #285b42;
+  font-size: 13px;
+  font-weight: 750;
+}
+.records strong {
+  margin: 0;
+  font-size: 14px;
+}
+.record {
+  overflow-wrap: anywhere;
+  scroll-margin: 15px;
+}
+.record small {
+  margin-bottom: 15px;
+}
+.record dl {
+  margin-top: 16px;
+}
+.record dl div {
+  border-top: 1px solid var(--line);
+  padding: 8px 0;
+  font-size: 14px;
+}
+.record dd {
+  font-weight: 750;
+}
+.record .amount,
+.confirm {
+  background: #f5f4df;
+  padding: 16px;
+  border-radius: 12px;
+  margin: 16px 0;
+}
+.amount b {
+  font-size: 22px;
+}
+.record .print,
+.controls,
+.record label + .btn,
+.record .amount + h3,
+.confirm p,
+.sample {
+  margin-top: 16px;
+}
+.ledger [role="status"] {
+  font-weight: 700;
+}
+.controls {
+  justify-content: start;
+  border-top: 1px solid var(--line);
+  padding-top: 14px;
+}
+.controls p {
+  width: 100%;
+}
+@media (max-width: 800px) {
+  .ledger .records {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .ledger aside {
+    display: flex;
+    overflow: auto;
+    gap: 8px;
+  }
+  .ledger aside button {
+    min-width: 220px;
+  }
+  .ledger .totals {
+    gap: 8px;
+    padding: 12px;
+    grid-template-columns: auto 1fr 1fr;
+  }
+  .totals b {
+    font-size: clamp(13px, 3.7vw, 19px);
+    overflow-wrap: anywhere;
+  }
+  .totals span {
+    font-size: 12px;
+  }
+  .ledger .fields {
+    gap: 8px;
+  }
+  .ledger .head h2 {
+    font-size: 21px;
+  }
+  .ledger fieldset {
+    min-width: 0;
+  }
+  .ledger .record {
+    padding: 16px;
+  }
+  .ledger .fields label {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+}
+@media print {
+  body:has(.ledger)
+    :is(
+      header,
+      footer,
+      nav,
+      button,
+      .sample,
+      .account,
+      .head,
+      .totals,
+      .controls,
+      .confirm,
+      aside,
+      [role="status"],
+      [role="alert"]
+    ) {
+    display: none !important;
+  }
+  .ledger .records {
+    display: block;
+  }
+  .record:before {
+    content: "KisanQ";
+    display: block;
+    font-size: 25px;
+    font-weight: bold;
+    margin-bottom: 20px;
+  }
+}

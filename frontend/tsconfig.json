@@ -4,5 +4,6 @@
     "strict": true, "jsx": "react-jsx", "skipLibCheck": true,
     "types": ["vite/client", "node"], "paths": {"@/*": ["./src/*"]}
   },
-  "include": ["src", "vite.config.ts"]
+  "include": ["src", "demo", "vite.config.ts"]
 }
+

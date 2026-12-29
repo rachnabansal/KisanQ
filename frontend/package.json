@@ -6,7 +6,9 @@
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
-    "test:ui": "playwright test"
+    "test:ui": "playwright test",
+    "demo": "node demo/server.mjs",
+    "test:demo": "playwright test -c playwright.demo.config.ts"
   },
   "dependencies": {
     "@fontsource-variable/manrope": "^6.0.0",
