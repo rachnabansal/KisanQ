@@ -1,3 +1,4 @@
+import { Position } from "./Queue";
 import { useState, useEffect } from "react";
 import { QRCodeSVG } from "qrcode.react";
 import { CalendarDays, RefreshCw, TicketCheck, Printer } from "lucide-react";
@@ -225,7 +226,21 @@ export function Visits({ initial, t, lang }: Props) {
                   value={"kisanq:visit:" + ticket.booking_id}
                   title="KisanQ QR"
                 />
-                <p>{ticket.status}</p>
+                <Position
+                  key={ticket.booking_id}
+                  id={ticket.booking_id}
+                  fallback={ticket.status}
+                  t={t}
+                  update={(status) =>
+                    setTickets((old) =>
+                      old.map((v) =>
+                        v.booking_id === ticket.booking_id
+                          ? { ...v, status }
+                          : v,
+                      ),
+                    )
+                  }
+                />
                 <button className="btn" onClick={() => window.print()}>
                   <Printer size={17} />
                   {t("Print or save PDF", "प्रिंट या PDF", "ಮುದ್ರಿಸಿ ಅಥವಾ PDF")}

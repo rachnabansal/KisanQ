@@ -43,10 +43,16 @@ test("Navigation and demo workflows", async ({ page }) => {
   await start(page);
   await verify(page);
   await expect(page.locator(".visits")).toBeVisible();
+  await page.route("**/rest/v1/rpc/queue_board", (r) =>
+    r.fulfill({
+      status: 404,
+      json: { code: "PGRST202", message: "Missing function" },
+    }),
+  );
   setRole("operator");
   await page.locator(".tabs a").nth(1).click();
-  await page.locator(".detail button").click();
-  await expect(page.locator(".grid3")).toContainText("KQ–019");
+  await expect(page.locator(".queue")).toContainText("Queue setup pending");
+
   await page.setViewportSize({ width: 1280, height: 920 });
   await capture("operator");
   setRole("admin");

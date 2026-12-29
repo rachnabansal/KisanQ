@@ -725,3 +725,94 @@ button:disabled {
 .pass > p {
   text-transform: capitalize;
 }
+.queue .visitbar,
+.sync,
+.queueStats,
+.queueStats span {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.queue .visitbar,
+.sync {
+  justify-content: space-between;
+}
+.queue .visitbar h2,
+.queue h3 {
+  margin: 0;
+}
+.queue .card {
+  margin-bottom: 18px;
+}
+.queue .actions {
+  margin-top: 14px;
+}
+.queue input {
+  border: 1px solid #91a995;
+  border-radius: 10px;
+  padding: 12px;
+  flex: 1;
+  min-width: 116px;
+}
+.queue button,
+.sync button {
+  margin: 0;
+  min-height: 44px;
+  font-weight: 700;
+}
+.queue .row {
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.queue .row + h3 {
+  margin-top: 28px;
+}
+.queueStats {
+  justify-content: center;
+}
+.queueStats button,
+.sync button {
+  background: #ecf3e9;
+  display: grid;
+  place-items: center;
+  min-width: 44px;
+  border-radius: 12px;
+}
+.sync {
+  font-size: 13px;
+  color: #47614d;
+}
+.position {
+  padding: 14px;
+  border-radius: 14px;
+  background: #eef6e8;
+  margin: 8px auto;
+  max-width: 420px;
+}
+.position h3 {
+  margin: 0 0 8px;
+  font-size: 19px;
+}
+.position p {
+  font-size: 13px;
+}
+.position .sync {
+  justify-content: center;
+  margin-top: 6px;
+}
+.position .sync button {
+  background: white;
+}
+.queue video {
+  width: 100%;
+  max-height: 320px;
+  background: #193d30;
+  margin-top: 12px;
+  border-radius: 12px;
+}
+@media print {
+  .position {
+    display: none;
+  }
+}

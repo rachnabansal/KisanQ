@@ -1,4 +1,8 @@
-import { Visits } from "./Visits";
+import { Operator } from "./Queue";
+import { lazy, Suspense } from "react";
+const Visits = lazy(() =>
+  import("./Visits").then((m) => ({ default: m.Visits })),
+);
 import { Account } from "./Account";
 import { useState, useEffect } from "react";
 import { createRoot } from "react-dom/client";
@@ -35,8 +39,7 @@ function App() {
   const [centres, setCentres] = useState<Centre[]>([]);
   const [status, setStatus] = useState("loading");
   const [search, filter] = useState("");
-  const [district, choose] = useState("");
-  const [step, advance] = useState(0);
+
   const [initial, setInitial] = useState("");
   const t = (en: string, hi: string, kn: string) => [en, hi, kn][lang] || en;
   const names = [
@@ -130,12 +133,6 @@ function App() {
       .toLowerCase()
       .includes(search.toLowerCase().trim()),
   );
-  const locationName = district || "Mysuru";
-  const token = (n: number) => "KQ–0" + (18 + n);
-  const next = t("Call next token", "अगला टोकन बुलाएँ", "ಮುಂದಿನ ಟೋಕನ್ ಕರೆ ಮಾಡಿ");
-  const reset = t("Reset demo", "डेमो रीसेट करें", "ಡೆಮೊ ಮರುಹೊಂದಿಸಿ");
-  const served = t("Now serving", "वर्तमान टोकन", "ಈಗಿನ ಟೋಕನ್");
-  const waiting = t("Waiting", "प्रतीक्षा", "ಕಾಯುತ್ತಿದ್ದಾರೆ");
   const capacity = t("Capacity", "क्षमता", "ಸಾಮರ್ಥ್ಯ");
   const farmers = t("Farmers", "किसान", "ರೈತರು");
   const links = (start: number) =>
@@ -281,9 +278,7 @@ function App() {
                     className="card role"
                     href="#farmer"
                     onClick={() => {
-                      choose(c.district);
                       setInitial(c.id);
-                      advance(0);
                     }}
                   >
                     <MapPin />
@@ -324,25 +319,20 @@ function App() {
               t={t}
             >
               {page === 3 ? (
-                <Visits initial={initial} t={t} lang={lang} />
+                <Suspense fallback={<p role="status">…</p>}>
+                  <Visits initial={initial} t={t} lang={lang} />
+                </Suspense>
+              ) : page === 4 ? (
+                <Operator t={t} />
               ) : (
                 <>
                   <h2>{names[page]}</h2>
                   <small>{demo}</small>
-                  {page !== 5 && (
-                    <div className="place">
-                      <MapPin size={18} />
-                      {locationName} · Karnataka <a href="#centres">{find}</a>
-                    </div>
-                  )}
+
                   <div className="grid3">
                     {[Ticket, Users, Warehouse].map((Icon, i) => {
-                      const labels =
-                        page === 4
-                          ? [served, waiting, capacity]
-                          : [names[1], farmers, capacity];
-                      const values =
-                        page === 4 ? [token(step), 3 - step, 60] : [2, 74, 120];
+                      const labels = [names[1], farmers, capacity];
+                      const values = [2, 74, 120];
                       return (
                         <article key={i} className="card">
                           <Icon />
@@ -353,23 +343,7 @@ function App() {
                     })}
                   </div>
                   <section className="card detail" aria-live="polite">
-                    {page === 4 ? (
-                      <>
-                        <h3>{queue}</h3>
-                        {Array.from({ length: 4 - step }, (_, i) => (
-                          <div className="row" key={i}>
-                            {token(step + i)}
-                            <span>{i ? waiting : served}</span>
-                          </div>
-                        ))}
-                        <button
-                          className="btn"
-                          onClick={() => advance(step === 3 ? 0 : step + 1)}
-                        >
-                          {step === 3 ? reset : next}
-                        </button>
-                      </>
-                    ) : (
+                    {
                       <>
                         <h3>{capacity}</h3>
                         {["Mandya", "Mysuru"].map((n, i) => (
@@ -386,7 +360,7 @@ function App() {
                           </div>
                         ))}
                       </>
-                    )}
+                    }
                   </section>
                 </>
               )}

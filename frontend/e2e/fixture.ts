@@ -45,7 +45,13 @@ export async function fakeAuth(page: Page, registered = false) {
       if (req.method() === "POST") expect(body.id).toBe(user.id);
       profile = body;
     }
-    const record = profile ? { ...profile, role } : null;
+    const record = profile
+      ? {
+          ...profile,
+          role,
+          full_name: role === "operator" ? "Demo Operator" : profile.full_name,
+        }
+      : null;
     return route.fulfill({
       json: req.method() === "GET" ? (record ? [record] : []) : record,
     });
