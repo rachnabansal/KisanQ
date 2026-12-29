@@ -1,5 +1,7 @@
 # KisanQ development database
 
+The original KisanQ project already has migration 001 and the demo seed. Only follow step 1 on a fresh database. From backend run `.\.venv\Scripts\python.exe verify_live.py` for read-only checks against a hosted demo. This requires both local environment files. It checks the directory, crops and anonymous permission denials without logging credentials.
+
 1. Use an empty Supabase development project. In its SQL editor run [001_kisanq.sql](../database/migrations/001_kisanq.sql) once, then [demo.sql](../database/seeds/demo.sql) for synthetic data. The seed creates tomorrow's slots in India time. Repeating it on the same day skips duplicates.
 2. Copy missing .env files from the respective .env.example. Set SUPABASE_URL and SUPABASE_PUBLISHABLE_KEY in backend/.env and VITE_SUPABASE_URL and VITE_SUPABASE_PUBLISHABLE_KEY in frontend/.env to the same project URL and publishable key. Never use a secret or service role key here.
 3. Restart both servers per README. GET /api/v1/centres should list Mandya and Mysuru demo centres. The browser reads through FastAPI. The separate JS client is reserved for sign-in and subscriptions.

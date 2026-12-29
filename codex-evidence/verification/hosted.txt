@@ -1,0 +1,56 @@
+fb0103ab8d48c90a7a745ebac5b8be6e5bdd5446
+[database] npm.cmd test
+
+> test
+> node --test schema.test.mjs
+
+✔ KisanQ migration, permissions and bookings (1056.8106ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1181.2357
+[backend] .\.venv\Scripts\python.exe -m pytest -q
+..                                                                       [100%]
+2 passed in 0.46s
+[frontend] npm.cmd run build
+
+> build
+> tsc --noEmit && vite build
+
+vite v8.4.6 building client environment for production...
+transforming...
+✓ 2241 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/registerSW.js                0.13 kB
+dist/manifest.webmanifest         0.22 kB
+dist/index.html                   0.55 kB │ gzip:  0.34 kB
+dist/assets/index-CHXv25ga.css    6.78 kB │ gzip:  2.18 kB
+dist/assets/index-Db2Dr2Dk.js   223.34 kB │ gzip: 70.56 kB
+
+✓ built in 301ms
+
+PWA v2.0.0
+mode      generateSW
+precache  6 entries (225.40 KiB)
+files generated
+  dist/sw.js
+  dist/workbox-2fbc6a65.js
+.\.venv\Scripts\python.exe verify_live.py
+PASS frontend and backend agree on hosted project and publishable key
+PASS FastAPI GET /api/v1/centres returned 200 using live Supabase
+PASS both demo centres
+PASS three demo crops
+PASS anonymous SELECT denied on profiles
+PASS anonymous SELECT denied on slots
+PASS anonymous SELECT denied on bookings
+PASS anonymous SELECT denied on payments
+PASS anonymous SELECT denied on queue_tokens
+PASS anonymous SELECT denied on notifications
+PASS anonymous SELECT denied on procurements
+PASS anonymous SELECT denied on queue_history
+PASS Vite production preview served KisanQ and proxied both live demo centres through FastAPI

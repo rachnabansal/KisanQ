@@ -1,5 +1,17 @@
 # KisanQ evidence manifest
 
+## Hosted milestone · main · fb0103ab8d48c90a7a745ebac5b8be6e5bdd5446
+
+| Challenge criterion | Weight | Evidence and limits |
+|---|---:|---|
+| Lifecycle coverage and depth | 30 | Eight baseline logs below and [hosted migration](stages/07-ship.md). The app is still a development preview. |
+| Codex capability use and fit | 25 | [Repo instructions](../AGENTS.md), dashboard via computer-use, SQL checks and [automated smoke test](../backend/verify_live.py). The user provisioned Supabase and set local environment values. |
+| Model and reasoning-effort discipline | 20 | Codex, GPT-6 family. Exact model ID and effort were unavailable. No switch observed. Deterministic tests checked permissions and data instead of relying on generated claims. |
+| Working result and engineering craft | 15 | [Hosted and local output](verification/hosted.txt), stages 5–8. Vite preview reached FastAPI and live Supabase. [Run locally](../README.md). |
+| Problem worth solving and originality | 10 | Capacity checks and queue timestamps support the goal of reducing time spent waiting at procurement centres. No measured impact yet. |
+
+The following baseline records describe the earlier local run.
+
 Branch main · tested source `762d82d5cada75ef42f3bda0c97897d604d1db16`. The evidence commit follows this combined baseline. Earlier phases had no separate commits. This is a retrospective grouping of one desktop conversation. Intermediate stage names are provisional because only Understand and Automate were specified.
 
 **M1** — Codex, GPT-6 family. Exact model ID and reasoning effort unavailable. No documented effort changes. Used PowerShell, Git, npm, uv and local tests. No cloud runs, subagents, skills or manual user edits recorded. The user selected KisanQ and initiated Phase 2.
@@ -24,7 +36,8 @@ Branch main · tested source `762d82d5cada75ef42f3bda0c97897d604d1db16`. The evi
 
 - [x] Check local revision, ignored environment files, evidence links and logs.
 - [ ] Capture annotated screenshots. None included yet.
-- [ ] Connect the hosted project and verify Auth, Realtime and concurrent bookings.
-- [ ] Match public repository, history, AGENTS.md, evidence path and deployed version. No remote or live URL supplied.
+- [x] Connect hosted Supabase, seed demo data and verify public reads and anonymous denials.
+- [ ] Verify authenticated sessions, Realtime event delivery and concurrent bookings.
+- [ ] Check the [public repository](https://github.com/rachnabansal/KisanQ) against the submitted release. No public app deployment yet.
 
 For local recovery use a fresh checkout of the tested baseline. See [hosted recovery](../docs/supabase.md).
