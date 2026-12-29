@@ -11,3 +11,6 @@ __pycache__/
 ml/datasets/*
 ml/models/*
 !.gitkeep
+
+frontend/test-results/
+frontend/playwright-report/
