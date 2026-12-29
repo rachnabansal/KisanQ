@@ -1,5 +1,13 @@
 # KisanQ development database
 
+## Queue setup
+
+[003_queue.sql](../database/migrations/003_queue.sql) follows 002. It has only been applied to the disposable local test database. Until enabled on a project, the queue desk reports setup pending. Existing booking and QR functions remain available.
+
+For a future hosted rollout, apply 003 once after backup and check that queue_state is in the Realtime publication. Test a same-day ticket using separate farmer and assigned operator accounts. Use HTTPS or localhost with camera permission, or enter a token manually. Check-in accepts the booking day in India time. Operators dispatch by arrival order across the centre. Rejoining places a missed token at the back. Counters start at one and can be paused at zero after service finishes. Unresolved entries remain until processed. Completing queue service does not approve procurement.
+
+Farmers open a ticket to see its position. The wait estimate assumes five minutes per service round and divides the waiting and occupied places ahead across active counters. It is not a measured prediction. Centre revisions signal clients to refetch. A 15-second refresh and window focus also request updates. Verify simultaneous calls, actual Realtime delivery and device camera behavior before a production launch.
+
 ## Booking setup
 
 Migration 002 and the week seed have already been applied to the original hosted project. On a new project, after 001 and demo.sql below, run [002_visits.sql](../database/migrations/002_visits.sql) once. Use [week.sql](../database/seeds/week.sql) to populate or extend the next seven days for the two synthetic centres. This is a one-time seed per execution. It does not refresh automatically.

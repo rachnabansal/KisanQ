@@ -1,5 +1,9 @@
 # KisanQ
 
+[Queue walkthrough](codex-evidence/stages/05-test.md#phase-6) · [Queue migration notes](docs/supabase.md#queue-setup)
+
+The operator queue desk requires migration 003, which has only been run locally. The admin dashboard remains a preview.
+
 A multilingual farmer procurement app. Centre search is public and requires the configured backend. Farmers with a verified phone and profile can book, reschedule, cancel and print QR tickets against the configured database. Staff dashboards still use sample data. [Sign-in walkthrough](codex-evidence/stages/05-test.md#phase-4) · [Booking walkthrough](codex-evidence/stages/05-test.md#phase-5).
 
 ![KisanQ landing page](codex-evidence/verification/ui/home.png)
@@ -40,4 +44,4 @@ Run `npm.cmd run build` in frontend to check TypeScript and generate the PWA in 
 
 ## Configuration
 
-See [Supabase setup](docs/supabase.md) and [Codex evidence](codex-evidence/SUMMARY.md). Browser tests use a separate build with mocked Auth and profile responses. Notifications and persistent operational workflows are pending.
+See [Supabase setup](docs/supabase.md) and [Codex evidence](codex-evidence/SUMMARY.md). Browser tests use a separate build with synthetic accounts and queue events. Notifications, procurement and payment workflows are pending.

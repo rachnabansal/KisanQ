@@ -73,3 +73,35 @@ The simulated token contains a synthetic booking identifier. Print and PDF use t
 The replacement has a new token and earlier time. Cancellation needs a second confirmation.
 
 ![Cancellation prompt](../verification/phase5/cancel.png)
+
+## Phase 6
+
+Tested main at bf096c66e5bd70ebfcf920f2c7a845955b7409e4. Codex, GPT-6 family. Exact model ID and effort setting unavailable. No switch recorded.
+
+> Let's proceed with Phase 6 – Real-Time Queue Management as recommended while I configure SMS. Update the Codex evidence pack with screenshots as well and publish the changes to GitHub.
+
+The user explicitly kept the migration local. Followed AGENTS.md and the screenshot capture skill. No SMS, live camera, hosted database write or external farmer record was used. Revert the Phase 6 UI to 63490a8 for the previous demo. No hosted rollback is needed.
+
+Embedded PostgreSQL tests covered centre isolation, private position results, duplicate scans, day restrictions, counter conflicts, FIFO dispatch, missed-token re-entry and service completion. The QR test initially supplied a static canvas and timed out. Repeated synthetic camera frames let jsQR decode the rendered ticket. Playwright simulated the Supabase WebSocket and RPCs, including a missing migration. The farmer and operator sequences are separate illustrative states. No hosted delivery or parallel load test is claimed.
+
+[Checks](../verification/phase6-checks.txt) · [Operational assumptions](../../docs/supabase.md#queue-setup). To reproduce the screenshots after installing dependencies in frontend, set the PowerShell QUEUE environment variable to a local output directory and run npm.cmd run test:ui.
+
+### Farmer waiting · 390 px
+Two waiting ahead and one occupied counter produce a 15-minute estimate under the five-minute baseline.
+
+![Farmer waiting](../verification/phase6/waiting.png)
+
+### Farmer called · 390 px
+An intercepted WebSocket event triggers a fresh position lookup and a direction to counter 1.
+
+![Farmer called](../verification/phase6/called.png)
+
+### Operator check-in · 390 px
+The scanned token joins at the back. A second counter is available.
+
+![Mobile desk](../verification/phase6/mobile.png)
+
+### Dispatch · 1280 px
+Counter 2 calls the first waiting token. Operators can start service, mark a missed call or restore a missed token to the queue.
+
+![Desktop desk](../verification/phase6/desk.png)

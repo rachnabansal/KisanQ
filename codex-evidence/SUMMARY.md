@@ -1,5 +1,11 @@
 # KisanQ evidence manifest
 
+## Phase 6 · Queue desk and farmer updates · main · bf096c6
+
+[Four captioned screenshots](stages/05-test.md#phase-6) · [Verification output](verification/phase6-checks.txt) · [SQL](../database/migrations/003_queue.sql) · [Browser workflow](../frontend/e2e/queue.spec.ts)
+
+Stages 3–8 cover queue transitions, scanning, privacy, simulated push delivery and publication. The migration is versioned in Git and has not been applied to hosted Supabase. The screenshots use local fixtures.
+
 ## Phase 5 · Smart booking and digital tokens · main · 96205b0
 
 [Screenshot gallery and scope](stages/05-test.md#phase-5) · [Checks](verification/phase5-checks.txt) · [Migration](../database/migrations/002_visits.sql) · [Browser scenario](../frontend/e2e/visits.spec.ts)
