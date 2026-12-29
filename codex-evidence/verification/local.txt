@@ -1,0 +1,42 @@
+762d82d5cada75ef42f3bda0c97897d604d1db16
+[database] npm.cmd test
+
+> test
+> node --test schema.test.mjs
+
+✔ KisanQ migration, permissions and bookings (969.6893ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1081.8198
+[backend] .\.venv\Scripts\python.exe -m pytest -q
+..                                                                       [100%]
+2 passed in 0.58s
+[frontend] npm.cmd run build
+
+> build
+> tsc --noEmit && vite build
+
+vite v8.4.6 building client environment for production...
+transforming...
+✓ 2241 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/registerSW.js                0.13 kB
+dist/manifest.webmanifest         0.22 kB
+dist/index.html                   0.55 kB │ gzip:  0.34 kB
+dist/assets/index-CHXv25ga.css    6.78 kB │ gzip:  2.18 kB
+dist/assets/index-Db2Dr2Dk.js   223.34 kB │ gzip: 70.56 kB
+
+✓ built in 471ms
+
+PWA v2.0.0
+mode      generateSW
+precache  6 entries (225.40 KiB)
+files generated
+  dist/sw.js
+  dist/workbox-2fbc6a65.js
