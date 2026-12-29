@@ -1,5 +1,11 @@
 # KisanQ development database
 
+## Procurement and payments
+
+[Migration 004](../database/migrations/004_procurement.sql) is local only. For a future hosted rollout, review 003 and 004 together and apply them in order after approval. The local demo uses the same SQL with simulated identities. No hosted migration has been performed for either phase.
+
+Operators can inspect in-service or completed tokens for their centre. Grade A, B or C approves the accepted weight at an operator-entered INR/kg rate after confirmation. Unfit requires a rejection reason. These are demonstration categories and rates. Decisions cannot be overwritten through the app. An approval creates a pending payment. Centre operators and admins can record processing, failure, retry and paid status. A paid record needs a unique external reference and is final. The app records external outcomes only. It has no bank integration. Farmers see their own records. Refresh the view to retrieve changes from other sessions.
+
 ## Queue setup
 
 [003_queue.sql](../database/migrations/003_queue.sql) follows 002. It has only been applied to the disposable local test database. Until enabled on a project, the queue desk reports setup pending. Existing booking and QR functions remain available.

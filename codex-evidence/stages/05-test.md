@@ -105,3 +105,33 @@ The scanned token joins at the back. A second counter is available.
 Counter 2 calls the first waiting token. Operators can start service, mark a missed call or restore a missed token to the queue.
 
 ![Desktop desk](../verification/phase6/desk.png)
+
+## Phase 7
+
+Main · f84da109601778f721edbf9c37ec094bcca03e27. Codex, GPT-6 family. Exact model ID and effort not exposed. No switch observed.
+
+> Let's proceed with Phase 7 – Procurement and Payment Tracking as recommended. Keep the database migrations local for now. Update the Codex evidence pack with screenshots as well and publish the changes to GitHub. Can you keep running the local server for me to validate
+
+Used AGENTS.md, the capture screenshot skill and Playwright. The user requested local migrations, so the role selector exists in a separate loopback preview with simulated identities. Its SQL runs in memory. The regular app uses authenticated Supabase calls. No hosted migration, live Auth verification or bank transfer was attempted. Restarting the preview restores the fixtures. The previous app revision is 6078eb2.
+
+[Verification output](../verification/phase7-checks.txt) covers two database tests, two API tests, the production build, four existing browser flows and a separate preview workflow. SQL tests cover unauthorized access, invalid weights, final decisions, payment retries and duplicate references. During screenshot review, the selected ticket scrolled out of view after resizing to mobile. Added selection tracking and a browser assertion. Print CSS was tested using emulated print media. No physical printer was used.
+
+### Inspection · 1280 px
+The Mandya operator reviews measured and accepted weights separately. PostgreSQL rounds 440.50 kg at ₹25.25/kg to ₹11,122.63.
+
+![Inspection](../verification/phase7/inspection.png)
+
+### Recording an external payment · 1280 px
+A synthetic reference is entered for confirmation. The payment stays in processing until the user confirms.
+
+![Payment](../verification/phase7/payment.png)
+
+### Farmer receipt · 390 px
+The same sample purchase appears in the farmer history with its recorded status and printable receipt.
+
+![Receipt](../verification/phase7/receipt.png)
+
+### Admin report · 1280 px
+The approval filter shows four purchases spanning two centres, with outstanding and paid totals.
+
+![Report](../verification/phase7/report.png)

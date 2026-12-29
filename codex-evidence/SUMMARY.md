@@ -1,5 +1,11 @@
 # KisanQ evidence manifest
 
+## Phase 7 · Procurement and payment tracking · main · f84da10
+
+[Inspection, payment, receipt and report gallery](stages/05-test.md#phase-7) · [Checks](verification/phase7-checks.txt) · [SQL](../database/migrations/004_procurement.sql) · [Local demo](../README.md#try-phase-7-locally-without-an-sms-account) · [End-to-end test](../frontend/demo-tests/procurement.spec.ts)
+
+Stages 3–8 cover authority checks, weight and INR calculations, print layout, reconciliation, mobile review and automated tests. The isolated demo uses local PostgreSQL and simulated identities. No hosted writes or financial transfers.
+
 ## Phase 6 · Queue desk and farmer updates · main · bf096c6
 
 [Four captioned screenshots](stages/05-test.md#phase-6) · [Verification output](verification/phase6-checks.txt) · [SQL](../database/migrations/003_queue.sql) · [Browser workflow](../frontend/e2e/queue.spec.ts)

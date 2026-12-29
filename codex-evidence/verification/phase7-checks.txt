@@ -1,0 +1,77 @@
+f84da109601778f721edbf9c37ec094bcca03e27
+[database] npm.cmd test
+
+> test
+> node --test schema.test.mjs procurement.test.mjs
+
+✔ Inspection ownership, rounding, finality, payment retry and centre isolation (1822.1589ms)
+✔ KisanQ migration, permissions and bookings (1865.5608ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 2
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2041.1785
+[backend] .\.venv\Scripts\python.exe -m pytest -q
+..                                                                       [100%]
+2 passed in 0.73s
+[frontend] npm.cmd run build
+
+> build
+> tsc --noEmit && vite build
+
+vite v8.4.6 building client environment for production...
+transforming...
+✓ 2294 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/registerSW.js                                           0.13 kB
+dist/manifest.webmanifest                                    0.22 kB
+dist/index.html                                              0.55 kB │ gzip:   0.34 kB
+dist/assets/manrope-extra-wght-normal-3zZWPSWo.woff2         5.86 kB
+dist/assets/manrope-vietnamese-wght-normal-DbIfQeFN.woff2    7.83 kB
+dist/assets/manrope-greek-wght-normal-v5EedjdI.woff2         8.66 kB
+dist/assets/manrope-cyrillic-wght-normal-CxyjsQmI.woff2     13.67 kB
+dist/assets/manrope-latin-ext-wght-normal-pZew50i2.woff2    14.43 kB
+dist/assets/manrope-latin-wght-normal-DJf-PKTH.woff2        23.58 kB
+dist/assets/Ledger-TmNysmk7.css                              2.85 kB │ gzip:   1.03 kB
+dist/assets/index-DMvR02R-.css                              21.19 kB │ gzip:   7.95 kB
+dist/assets/printer-B5bLfFCk.js                              0.34 kB │ gzip:   0.25 kB
+dist/assets/Ledger-BS4cf_sK.js                              11.69 kB │ gzip:   4.58 kB
+dist/assets/Visits-RDvUJo9Z.js                              26.66 kB │ gzip:  10.00 kB
+dist/assets/jsQR-byKmMVMF.js                               129.88 kB │ gzip:  47.41 kB
+dist/assets/index-ZwEVPiYB.js                              477.52 kB │ gzip: 139.63 kB
+
+✓ built in 566ms
+
+PWA v2.0.0
+mode      generateSW
+precache  19 entries (734.11 KiB)
+files generated
+  dist/sw.js
+  dist/workbox-2fbc6a65.js
+
+> test:ui
+> playwright test
+
+
+Running 4 tests using 4 workers
+
+  ok 1 e2e\account.spec.ts:4:1 › Phone verification, registration, session and access boundaries (2.7s)
+  ok 2 e2e\visits.spec.ts:3:1 › Recommend, book, restore, change and cancel a visit (4.5s)
+  ok 3 e2e\queue.spec.ts:4:1 › Farmer position and operator dispatch with a synthetic camera (4.6s)
+  ok 4 e2e\navigation.spec.ts:4:1 › Navigation and demo workflows (6.1s)
+
+  4 passed (13.6s)
+
+> test:demo
+> playwright test -c playwright.demo.config.ts
+
+
+Running 1 test using 1 worker
+
+  ok 1 demo-tests\procurement.spec.ts:2:1 › Inspection, receipt, staff reconciliation and farmer history with local PostgreSQL (2.0s)
+
+  1 passed (5.5s)

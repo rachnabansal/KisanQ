@@ -1,10 +1,24 @@
 # KisanQ
 
+## Try Phase 7 locally without an SMS account
+
+Use Node 26 and npm from the repository root. The separate validation server runs all four migrations on disposable in-memory PostgreSQL and seeds fictional visits. It has no Supabase credentials, sends no messages and cannot transfer money.
+
+```powershell
+npm.cmd ci --prefix database
+npm.cmd ci --prefix frontend
+npm.cmd run demo --prefix frontend
+```
+
+Open [the demo](http://127.0.0.1:5174/demo/) using the exact loopback address. As Operator select KQ-0021, measure 448 kg, accept 440.50 kg and set a sample rate of ₹25.25/kg. Confirm the ₹11,122.63 approval. Mark processing, then record a fictional external payment reference. Switch to Farmer to print the receipt or Admin to filter by centre. Use Unfit and a reason on KQ-0023 to test rejection. Restart the demo to reset the records. Never expose this development server publicly.
+
+[Phase 7 screenshots](codex-evidence/stages/05-test.md#phase-7) · [Database notes](docs/supabase.md#procurement-and-payments)
+
 [Queue walkthrough](codex-evidence/stages/05-test.md#phase-6) · [Queue migration notes](docs/supabase.md#queue-setup)
 
 The operator queue desk requires migration 003, which has only been run locally. The admin dashboard remains a preview.
 
-A multilingual farmer procurement app. Centre search is public and requires the configured backend. Farmers with a verified phone and profile can book, reschedule, cancel and print QR tickets against the configured database. Staff dashboards still use sample data. [Sign-in walkthrough](codex-evidence/stages/05-test.md#phase-4) · [Booking walkthrough](codex-evidence/stages/05-test.md#phase-5).
+A multilingual farmer procurement app. Centre search is public and requires the configured backend. Farmers with a verified phone and profile can book, reschedule, cancel and print QR tickets against the configured database. [Sign-in walkthrough](codex-evidence/stages/05-test.md#phase-4) · [Booking walkthrough](codex-evidence/stages/05-test.md#phase-5).
 
 ![KisanQ landing page](codex-evidence/verification/ui/home.png)
 
@@ -44,4 +58,4 @@ Run `npm.cmd run build` in frontend to check TypeScript and generate the PWA in 
 
 ## Configuration
 
-See [Supabase setup](docs/supabase.md) and [Codex evidence](codex-evidence/SUMMARY.md). Browser tests use a separate build with synthetic accounts and queue events. Notifications, procurement and payment workflows are pending.
+See [Supabase setup](docs/supabase.md) and [Codex evidence](codex-evidence/SUMMARY.md). Browser tests use a separate build with synthetic accounts and queue events. Run `npm.cmd run test:demo` in frontend for the additional Phase 7 workflow. Notifications are pending.
