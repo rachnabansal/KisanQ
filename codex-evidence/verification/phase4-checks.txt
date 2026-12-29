@@ -1,0 +1,59 @@
+afabce7871b3634d479ac72a1943c4199289a809
+[database] npm.cmd test
+
+> test
+> node --test schema.test.mjs
+
+✔ KisanQ migration, permissions and bookings (1009.4402ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1109.9915
+[backend] .\.venv\Scripts\python.exe -m pytest -q
+..                                                                       [100%]
+2 passed in 0.41s
+[frontend] npm.cmd run build
+
+> build
+> tsc --noEmit && vite build
+
+vite v8.4.6 building client environment for production...
+transforming...
+✓ 2287 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/registerSW.js                                           0.13 kB
+dist/manifest.webmanifest                                    0.22 kB
+dist/index.html                                              0.55 kB │ gzip:   0.34 kB
+dist/assets/manrope-extra-wght-normal-3zZWPSWo.woff2         5.86 kB
+dist/assets/manrope-vietnamese-wght-normal-DbIfQeFN.woff2    7.83 kB
+dist/assets/manrope-greek-wght-normal-v5EedjdI.woff2         8.66 kB
+dist/assets/manrope-cyrillic-wght-normal-CxyjsQmI.woff2     13.67 kB
+dist/assets/manrope-latin-ext-wght-normal-pZew50i2.woff2    14.43 kB
+dist/assets/manrope-latin-wght-normal-DJf-PKTH.woff2        23.58 kB
+dist/assets/index-Bi1BCNEJ.css                              18.01 kB │ gzip:   7.13 kB
+dist/assets/index-f7I5jwSL.js                              465.47 kB │ gzip: 135.49 kB
+
+✓ built in 330ms
+
+PWA v2.0.0
+mode      generateSW
+precache  14 entries (551.81 KiB)
+files generated
+  dist/sw.js
+  dist/workbox-2fbc6a65.js
+
+> test:ui
+> playwright test
+
+
+Running 2 tests using 2 workers
+
+  ok 2 e2e\account.spec.ts:4:1 › Phone verification, registration, session and access boundaries (1.6s)
+  ok 1 e2e\navigation.spec.ts:4:1 › Navigation and demo workflows (3.6s)
+
+  2 passed (8.3s)

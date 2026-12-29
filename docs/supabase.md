@@ -1,5 +1,11 @@
 # KisanQ development database
 
+## Phone sign-in
+
+In Supabase Authentication, configure the Phone provider with a supported SMS service and enable phone sign-in. Keep provider credentials in Supabase. See the [phone login guide](https://supabase.com/docs/guides/auth/phone-login). Ensure the sender can deliver to India, review rate limits and enable new user registration for farmers. No SMS credential belongs in Vite. The app assumes Indian mobile numbers and numeric codes of 6–10 digits.
+
+Use a consented test number. Open Farmer, request a code, enter it privately and save a synthetic name and village. Confirm the profile persists across logout and sign-in. Verify the operator and admin routes stay restricted. Staff must already have an Auth account and a trusted role assignment. Operators also need a centre. Never publish phone numbers, codes, sessions or dashboard credentials.
+
 The original KisanQ project already has migration 001 and the demo seed. Only follow step 1 on a fresh database. From backend run `.\.venv\Scripts\python.exe verify_live.py` for read-only checks against a hosted demo. This requires both local environment files. It checks the directory, crops and anonymous permission denials without logging credentials.
 
 1. Use an empty Supabase development project. In its SQL editor run [001_kisanq.sql](../database/migrations/001_kisanq.sql) once, then [demo.sql](../database/seeds/demo.sql) for synthetic data. The seed creates tomorrow's slots in India time. Repeating it on the same day skips duplicates.

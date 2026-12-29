@@ -1,5 +1,11 @@
 # KisanQ evidence manifest
 
+## Phase 4 · Phone authentication and registration · main · afabce7
+
+[Four captioned screenshots and test scope](stages/05-test.md#phase-4) · [Checks](verification/phase4-checks.txt) · [Browser test](../frontend/e2e/account.spec.ts) · [Setup](../docs/supabase.md#phone-sign-in)
+
+Stages 3–6 and 8 cover implementation, debugging, role restrictions and repeatable Auth fixtures. Hosted phone login was disabled at inspection. These images show simulated sessions. Live delivery and hosted profile writes remain pending.
+
 ## Phase 3 · UI and navigation · main · 572b8be
 
 [Annotated screenshot gallery](stages/03-build.md#phase-3) · [Test output](verification/ui-checks.txt) · [Playwright workflow](../frontend/e2e/navigation.spec.ts)

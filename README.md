@@ -1,6 +1,6 @@
 # KisanQ
 
-A multilingual farmer procurement preview. Choose a workspace or search for a centre. The role dashboards use sample data and work without an account. Centre search requires the configured Supabase backend. [See the walkthrough](codex-evidence/stages/03-build.md#phase-3).
+A multilingual farmer procurement preview. Centre search is public and requires the configured backend. Dashboard previews use sample data and require a confirmed Supabase phone session with a matching profile. [Sign-in walkthrough](codex-evidence/stages/05-test.md#phase-4).
 
 ![KisanQ landing page](codex-evidence/verification/ui/home.png)
 
@@ -40,4 +40,4 @@ Run `npm.cmd run build` in frontend to check TypeScript and generate the PWA in 
 
 ## Configuration
 
-See [Supabase setup](docs/supabase.md) and [Codex evidence](codex-evidence/SUMMARY.md). Authentication screens, notifications and operator workflows are pending.
+See [Supabase setup](docs/supabase.md) and [Codex evidence](codex-evidence/SUMMARY.md). Browser tests use a separate build with mocked Auth and profile responses. Notifications and persistent operational workflows are pending.
