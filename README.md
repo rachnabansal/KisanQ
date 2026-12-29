@@ -1,6 +1,6 @@
 # KisanQ
 
-A multilingual farmer procurement preview. Centre search is public and requires the configured backend. Dashboard previews use sample data and require a confirmed Supabase phone session with a matching profile. [Sign-in walkthrough](codex-evidence/stages/05-test.md#phase-4).
+A multilingual farmer procurement app. Centre search is public and requires the configured backend. Farmers with a verified phone and profile can book, reschedule, cancel and print QR tickets against the configured database. Staff dashboards still use sample data. [Sign-in walkthrough](codex-evidence/stages/05-test.md#phase-4) · [Booking walkthrough](codex-evidence/stages/05-test.md#phase-5).
 
 ![KisanQ landing page](codex-evidence/verification/ui/home.png)
 

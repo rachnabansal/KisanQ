@@ -41,3 +41,35 @@ The synthetic farmer enters a name and village. There is no role selector.
 ### Restored session · 1280 px
 The edited sample village persists after reload in the fixture. The dashboard marks queue and payment data as illustrative.
 ![Profile after reload](../verification/phase4/auth-profile.png)
+
+## Phase 5
+
+Main at 96205b01b38981467cd132082a600d129694bc1e. Codex, GPT-6 family. Exact model ID and effort unavailable. No model change observed.
+
+> Yes, publish Phase 4 to GitHub. Let's proceed with Phase 5 – Smart Slot Booking and Digital Token Generation while I configure SMS. Update the Codex evidence pack with screenshots as well.
+
+The user approved hosted functions, synthetic scheduling and Phase 5 publication. Followed AGENTS.md, used computer-use for the signed-in SQL editor and the screenshot capture skill with isolated Chrome fixtures. Hosted SQL returned 84 demo slots, 1,680 places, seven days and false for anonymous my_tickets execution. The SQL selection was compared with the local source before execution.
+
+Ranking uses remaining capacity as a share of total capacity, then earlier start time. It does not predict delays. Embedded PostgreSQL checked privacy, cancellation, duplicate booking, successful replacement and preservation of the original when the target was full. A stale conflict warning found during screenshot review was fixed and covered by a new assertion. [Verification output](../verification/phase5-checks.txt).
+
+The screenshots use fictional records and dates. Hosted SMS, authenticated production bookings, parallel load and operator scanning were not tested. For rollback revert the UI to e9f41da, keeping additive functions and booking records intact. Review dependencies before withdrawing RPC access.
+
+### Slot choice · 1280 px
+The afternoon has 17 spaces left compared with three in the morning. The full window is disabled.
+
+![Availability](../verification/phase5/slots.png)
+
+### Confirmation · 390 px
+The farmer reviews the centre, quantity, date and local time before the write.
+
+![Review visit](../verification/phase5/review.png)
+
+### Ticket · 390 px
+The simulated token contains a synthetic booking identifier. Print and PDF use the browser print dialog.
+
+![QR ticket](../verification/phase5/ticket.png)
+
+### Change or cancel · 390 px
+The replacement has a new token and earlier time. Cancellation needs a second confirmation.
+
+![Cancellation prompt](../verification/phase5/cancel.png)

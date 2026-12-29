@@ -1,5 +1,11 @@
 # KisanQ development database
 
+## Booking setup
+
+Migration 002 and the week seed have already been applied to the original hosted project. On a new project, after 001 and demo.sql below, run [002_visits.sql](../database/migrations/002_visits.sql) once. Use [week.sql](../database/seeds/week.sql) to populate or extend the next seven days for the two synthetic centres. This is a one-time seed per execution. It does not refresh automatically.
+
+The frontend calls slot_options, book_slot, my_tickets and change_visit through authenticated Supabase RPC. Times are displayed in India time. Moves keep the same crop, quantity and centre. The QR contains a booking reference. Always verify status and centre server-side before accepting it at check-in.
+
 ## Phone sign-in
 
 In Supabase Authentication, configure the Phone provider with a supported SMS service and enable phone sign-in. Keep provider credentials in Supabase. See the [phone login guide](https://supabase.com/docs/guides/auth/phone-login). Ensure the sender can deliver to India, review rate limits and enable new user registration for farmers. No SMS credential belongs in Vite. The app assumes Indian mobile numbers and numeric codes of 6–10 digits.

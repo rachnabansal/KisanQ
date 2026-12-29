@@ -1,5 +1,11 @@
 # KisanQ evidence manifest
 
+## Phase 5 · Smart booking and digital tokens · main · 96205b0
+
+[Screenshot gallery and scope](stages/05-test.md#phase-5) · [Checks](verification/phase5-checks.txt) · [Migration](../database/migrations/002_visits.sql) · [Browser scenario](../frontend/e2e/visits.spec.ts)
+
+Stages 3–8 cover capacity ranking, transactional moves, screenshot review, the hosted schedule and automated regression checks. Phase 4 was published at e9f41da. Authentication and booking in browser screenshots are simulated.
+
 ## Phase 4 · Phone authentication and registration · main · afabce7
 
 [Four captioned screenshots and test scope](stages/05-test.md#phase-4) · [Checks](verification/phase4-checks.txt) · [Browser test](../frontend/e2e/account.spec.ts) · [Setup](../docs/supabase.md#phone-sign-in)
