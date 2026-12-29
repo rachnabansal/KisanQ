@@ -43,6 +43,7 @@ test("Inspection, receipt, staff reconciliation and farmer history with local Po
   await expect(page.locator("article")).toContainText("DEMO-REF-021");
   await expect(page.getByText("Record payment")).toHaveCount(0);
   await page.setViewportSize({ width: 390, height: 844 });
+  await expect(page.locator('aside button[aria-pressed="true"]')).toBeInViewport({ratio:0.95});
   await shot("receipt");
   await page.emulateMedia({ media: "print" });
   await expect(page.locator("aside")).toBeHidden();

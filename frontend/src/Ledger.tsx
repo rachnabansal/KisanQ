@@ -148,9 +148,14 @@ export function Ledger({ role, t, rpc }: Props) {
   useEffect(() => {
     const list = detail.current?.parentElement?.querySelector("aside");
     const item = list?.querySelector<HTMLElement>("button[aria-pressed=true]");
-    if (list && item && innerWidth <= 800)
-      list.scrollLeft +=
-        item.getBoundingClientRect().left - list.getBoundingClientRect().left;
+    function revealSelection() {
+      if (list && item && innerWidth <= 800)
+        list.scrollLeft +=
+          item.getBoundingClientRect().left - list.getBoundingClientRect().left;
+    }
+    revealSelection();
+    window.addEventListener("resize", revealSelection);
+    return () => window.removeEventListener("resize", revealSelection);
   }, [row?.id, rows, centre, status]);
   const deciding = stage === "approved" || stage === "rejected";
   const reject = grade === "Unfit";
