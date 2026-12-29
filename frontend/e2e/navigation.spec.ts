@@ -1,6 +1,8 @@
+import { fakeAuth, start, verify } from "./fixture";
 import { test, expect } from "@playwright/test";
 
 test("Navigation and demo workflows", async ({ page }) => {
+  const setRole = await fakeAuth(page, true);
   await page.route("**/api/v1/centres", (route) =>
     route.fulfill({
       json: ["Mandya", "Mysuru"].map((district) => ({
@@ -38,17 +40,21 @@ test("Navigation and demo workflows", async ({ page }) => {
   await page.getByRole("searchbox").fill("mand");
   await expect(page.locator("main .role")).toHaveCount(1);
   await page.locator("main .role").click();
+  await start(page);
+  await verify(page);
   await expect(page.locator(".place")).toContainText("Mandya");
   await page.getByRole("button", { name: /Queue/ }).first().click();
   await expect(page.locator(".detail")).toContainText("Farmers ahead 2");
   await capture("farmer");
   await page.locator(".detail button").click();
   await expect(page.locator(".detail")).toContainText("crop acceptance");
+  setRole("operator");
   await page.locator(".tabs a").nth(1).click();
   await page.locator(".detail button").click();
   await expect(page.locator(".grid3")).toContainText("KQ–019");
   await page.setViewportSize({ width: 1280, height: 920 });
   await capture("operator");
+  setRole("admin");
   await page.locator(".tabs a").last().click();
   await expect(page.locator("progress")).toHaveCount(2);
   await capture("admin");
@@ -64,7 +70,10 @@ test("Navigation and demo workflows", async ({ page }) => {
         "operator",
         "admin",
       ]) {
+        setRole(name);
         await page.goto("/#" + name);
+        if (["farmer", "admin", "operator"].includes(name))
+          await expect(page.locator(".detail")).toBeVisible();
         await expect(
           page.locator("a[aria-current=page]").last(),
         ).toHaveAttribute("href", "#" + name);

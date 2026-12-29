@@ -504,3 +504,72 @@ progress::-moz-progress-bar {
 .card[aria-pressed="true"] {
   background: #eef6e8;
 }
+.auth {
+  margin: 44px auto;
+  max-width: 490px;
+  padding: clamp(20px, 4vw, 40px);
+  box-shadow: 0 12px 36px #1b452008;
+}
+.auth h2 {
+  margin: 16px 0 10px;
+}
+.auth label {
+  display: block;
+  font-weight: 700;
+  font-size: 15px;
+  margin: 20px 0;
+}
+.auth label > input,
+.phone {
+  display: flex;
+  align-items: center;
+  border: 1px solid #9cac9e;
+  border-radius: 12px;
+  margin-top: 8px;
+  padding: 14px;
+  background: #fafbf6;
+  font-size: 17px;
+  gap: 14px;
+}
+.phone input {
+  padding-left: 12px;
+  border-left: 1px solid #9cac9e;
+}
+.auth .btn {
+  width: 100%;
+  margin: 22px 0 10px;
+}
+.auth .row {
+  border: 0;
+  gap: 12px;
+  font-size: 14px;
+  font-weight: 700;
+}
+.account,
+.account span,
+.account button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.account {
+  justify-content: space-between;
+  margin-top: 20px;
+  font-size: 15px;
+  overflow-wrap: anywhere;
+}
+.account button {
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: white;
+  font-weight: 700;
+}
+button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+[role="alert"] {
+  color: #a13619;
+}

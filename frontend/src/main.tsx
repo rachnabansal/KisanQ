@@ -1,3 +1,4 @@
+import { Account } from "./Account";
 import { useState, useEffect } from "react";
 import { createRoot } from "react-dom/client";
 import {
@@ -316,116 +317,124 @@ function App() {
         ) : (
           <>
             <nav className="tabs">{links(3)}</nav>
-            <h2>{page === 3 ? portal : names[page]}</h2>
-            <small>{demo}</small>
-            {page !== 5 && (
-              <div className="place">
-                <MapPin size={18} />
-                {locationName} · Karnataka <a href="#centres">{find}</a>
-              </div>
-            )}
-            <div className="grid3">
-              {[CalendarDays, Clock3, Wallet].map((I, i) => {
-                const Icon = page === 3 ? I : [Ticket, Users, Warehouse][i];
-                const labels =
-                  page === 3
-                    ? tabs
-                    : page === 4
-                      ? [served, waiting, capacity]
-                      : [names[1], farmers, capacity];
-                const values =
-                  page === 3
-                    ? ["09:00 – 10:00", token(3), t("Pending", "लंबित", "ಬಾಕಿ")]
-                    : page === 4
-                      ? [token(step), 3 - step, 60]
-                      : [2, 74, 120];
-                const content = (
-                  <>
-                    <Icon />
-                    <p>{labels[i]}</p>
-                    <h3>{values[i]}</h3>
-                  </>
-                );
-                return page === 3 ? (
-                  <button
-                    key={i}
-                    aria-pressed={sub === i}
-                    className="card"
-                    onClick={() => select(i)}
-                  >
-                    {content}
-                  </button>
-                ) : (
-                  <article key={i} className="card">
-                    {content}
-                  </article>
-                );
-              })}
-            </div>
-            <section className="card detail" aria-live="polite">
-              {page === 3 ? (
-                <>
-                  <h3>{tabs[sub]}</h3>
-                  <p>
-                    {
-                      [
-                        t(
-                          "Tomorrow · Paddy · 500 kg",
-                          "कल · धान · 500 किलो",
-                          "ನಾಳೆ · ಭತ್ತ · 500 ಕೆಜಿ",
-                        ),
-                        served +
-                          " · " +
-                          token(step) +
-                          " · " +
-                          t("Farmers ahead", "आगे किसान", "ಮುಂದಿರುವ ರೈತರು") +
-                          " " +
-                          Math.max(0, 2 - step),
-                        t(
-                          "Payment details appear after crop acceptance.",
-                          "फसल स्वीकृति के बाद भुगतान दिखेगा।",
-                          "ಬೆಳೆ ಸ್ವೀಕಾರದ ನಂತರ ಪಾವತಿ ವಿವರ ಕಾಣುತ್ತದೆ.",
-                        ),
-                      ][sub]
-                    }
-                  </p>
-                  {sub < 2 && (
-                    <button className="btn" onClick={() => select(sub + 1)}>
-                      {tabs[sub + 1]} <ArrowRight size={16} />
-                    </button>
-                  )}
-                </>
-              ) : page === 4 ? (
-                <>
-                  <h3>{queue}</h3>
-                  {Array.from({ length: 4 - step }, (_, i) => (
-                    <div className="row" key={i}>
-                      {token(step + i)}
-                      <span>{i ? waiting : served}</span>
-                    </div>
-                  ))}
-                  <button
-                    className="btn"
-                    onClick={() => advance(step === 3 ? 0 : step + 1)}
-                  >
-                    {step === 3 ? reset : next}
-                  </button>
-                </>
-              ) : (
-                <>
-                  <h3>{capacity}</h3>
-                  {["Mandya", "Mysuru"].map((n, i) => (
-                    <div key={n}>
-                      <div className="row">
-                        {n}
-                        <b>{i ? 42 : 32} / 60</b>
-                      </div>
-                      <progress max="60" value={i ? 42 : 32} aria-label={n} />
-                    </div>
-                  ))}
-                </>
+            <Account
+              key={page}
+              role={routes[page]}
+              label={names[page]}
+              lang={lang}
+              t={t}
+            >
+              <h2>{page === 3 ? portal : names[page]}</h2>
+              <small>{demo}</small>
+              {page !== 5 && (
+                <div className="place">
+                  <MapPin size={18} />
+                  {locationName} · Karnataka <a href="#centres">{find}</a>
+                </div>
               )}
-            </section>
+              <div className="grid3">
+                {[CalendarDays, Clock3, Wallet].map((I, i) => {
+                  const Icon = page === 3 ? I : [Ticket, Users, Warehouse][i];
+                  const labels =
+                    page === 3
+                      ? tabs
+                      : page === 4
+                        ? [served, waiting, capacity]
+                        : [names[1], farmers, capacity];
+                  const values =
+                    page === 3
+                      ? ["09:00 – 10:00", token(3), t("Pending", "लंबित", "ಬಾಕಿ")]
+                      : page === 4
+                        ? [token(step), 3 - step, 60]
+                        : [2, 74, 120];
+                  const content = (
+                    <>
+                      <Icon />
+                      <p>{labels[i]}</p>
+                      <h3>{values[i]}</h3>
+                    </>
+                  );
+                  return page === 3 ? (
+                    <button
+                      key={i}
+                      aria-pressed={sub === i}
+                      className="card"
+                      onClick={() => select(i)}
+                    >
+                      {content}
+                    </button>
+                  ) : (
+                    <article key={i} className="card">
+                      {content}
+                    </article>
+                  );
+                })}
+              </div>
+              <section className="card detail" aria-live="polite">
+                {page === 3 ? (
+                  <>
+                    <h3>{tabs[sub]}</h3>
+                    <p>
+                      {
+                        [
+                          t(
+                            "Tomorrow · Paddy · 500 kg",
+                            "कल · धान · 500 किलो",
+                            "ನಾಳೆ · ಭತ್ತ · 500 ಕೆಜಿ",
+                          ),
+                          served +
+                            " · " +
+                            token(step) +
+                            " · " +
+                            t("Farmers ahead", "आगे किसान", "ಮುಂದಿರುವ ರೈತರು") +
+                            " " +
+                            Math.max(0, 2 - step),
+                          t(
+                            "Payment details appear after crop acceptance.",
+                            "फसल स्वीकृति के बाद भुगतान दिखेगा।",
+                            "ಬೆಳೆ ಸ್ವೀಕಾರದ ನಂತರ ಪಾವತಿ ವಿವರ ಕಾಣುತ್ತದೆ.",
+                          ),
+                        ][sub]
+                      }
+                    </p>
+                    {sub < 2 && (
+                      <button className="btn" onClick={() => select(sub + 1)}>
+                        {tabs[sub + 1]} <ArrowRight size={16} />
+                      </button>
+                    )}
+                  </>
+                ) : page === 4 ? (
+                  <>
+                    <h3>{queue}</h3>
+                    {Array.from({ length: 4 - step }, (_, i) => (
+                      <div className="row" key={i}>
+                        {token(step + i)}
+                        <span>{i ? waiting : served}</span>
+                      </div>
+                    ))}
+                    <button
+                      className="btn"
+                      onClick={() => advance(step === 3 ? 0 : step + 1)}
+                    >
+                      {step === 3 ? reset : next}
+                    </button>
+                  </>
+                ) : (
+                  <>
+                    <h3>{capacity}</h3>
+                    {["Mandya", "Mysuru"].map((n, i) => (
+                      <div key={n}>
+                        <div className="row">
+                          {n}
+                          <b>{i ? 42 : 32} / 60</b>
+                        </div>
+                        <progress max="60" value={i ? 42 : 32} aria-label={n} />
+                      </div>
+                    ))}
+                  </>
+                )}
+              </section>
+            </Account>
           </>
         )}
       </main>
