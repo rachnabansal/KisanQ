@@ -91,7 +91,24 @@ function Login(props: Omit<Props, "children" | "lang">) {
               ),
             );
           }
-        } catch {
+        } catch (cause) {
+          if (
+            signup &&
+            cause &&
+            typeof cause === "object" &&
+            (("code" in cause && cause.code === "over_email_send_rate_limit") ||
+              (cause instanceof Error &&
+                /email rate limit exceeded/i.test(cause.message)))
+          ) {
+            fail(
+              t(
+                "Confirmation email limit reached. Please try again in an hour.",
+                "पुष्टि ईमेल की सीमा पूरी हुई। एक घंटे बाद फिर प्रयास करें।",
+                "ದೃಢೀಕರಣ ಇಮೇಲ್ ಮಿತಿ ತಲುಪಿದೆ. ಒಂದು ಗಂಟೆಯ ನಂತರ ಪ್ರಯತ್ನಿಸಿ.",
+              ),
+            );
+            return;
+          }
           fail(
             signup
               ? t(

@@ -76,6 +76,22 @@ test("offline guidance and confirmed email access", async ({ page }) => {
   await page.getByText("Register with email").click();
   await page.locator("[name=email]").fill("fixture@example.invalid");
   await page.locator("[name=password]").fill("fixture-only");
+  await page.route(
+    "**/auth/v1/signup**",
+    (r) =>
+      r.fulfill({
+        status: 429,
+        json: {
+          code: "over_email_send_rate_limit",
+          message: "email rate limit exceeded",
+        },
+      }),
+    { times: 1 },
+  );
+  await page.getByText("Create account", { exact: true }).click();
+  await expect(page.getByRole("alert")).toContainText(
+    "Confirmation email limit reached",
+  );
   await page.getByText("Create account", { exact: true }).click();
   await expect(page.getByText(/Check your inbox/)).toBeVisible();
   await page.locator("[name=password]").fill("fixture-only");
