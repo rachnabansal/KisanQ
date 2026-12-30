@@ -1,3 +1,4 @@
+import { Inbox } from "./Inbox";
 import { supabase } from "./lib/supabase";
 const Ledger = lazy(() =>
   import("./Ledger").then((m) => ({ default: m.Ledger })),
@@ -34,6 +35,22 @@ const route = () => Math.max(0, routes.indexOf(location.hash.slice(1)));
 const roles = [Sprout, Warehouse, ChartNoAxesCombined];
 type Centre = { id: string; name: string; district: string; state: string };
 
+function subscribeInbox(refresh: () => void) {
+  const client = supabase!;
+  const channel = client
+    .channel("my-inbox")
+    .on(
+      "postgres_changes",
+      { event: "*", schema: "public", table: "notifications" },
+      refresh,
+    )
+    .subscribe((status) => {
+      if (status === "SUBSCRIBED") refresh();
+    });
+  return () => {
+    void client.removeChannel(channel);
+  };
+}
 function App() {
   const [page, go] = useState(route);
   const [history, showHistory] = useState(false);
@@ -325,6 +342,13 @@ function App() {
               t={t}
             >
               <>
+                {page === 3 && (
+                  <Inbox
+                    t={t}
+                    subscribe={subscribeInbox}
+                    rpc={(name, args) => supabase!.rpc(name, args)}
+                  />
+                )}
                 <nav className="tabs ledgernav">
                   <button
                     className={!history ? "btn" : "outline"}

@@ -1,3 +1,4 @@
+import { Inbox } from "../src/Inbox";
 import { createRoot } from "react-dom/client";
 import { useState } from "react";
 import "@fontsource-variable/manrope";
@@ -32,6 +33,21 @@ function Preview() {
           Synthetic records · No SMS or money transfers · Changes last until
           server restart
         </p>
+        {role === "farmer" && (
+          <Inbox
+            t={(en) => en}
+            demo
+            rpc={async (action, args) =>
+              (
+                await fetch("/demo-rpc", {
+                  method: "POST",
+                  headers: { "Content-Type": "application/json" },
+                  body: JSON.stringify({ role, action, args }),
+                })
+              ).json()
+            }
+          />
+        )}{" "}
         <Ledger
           key={role}
           role={role}

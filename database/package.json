@@ -1,1 +1,1 @@
-{"name":"kisanq-db","private":true,"scripts":{"test":"node --test schema.test.mjs procurement.test.mjs"},"devDependencies":{"@electric-sql/pglite":"^0.6.4"}}
+{"name":"kisanq-db","private":true,"scripts":{"test":"node --test schema.test.mjs procurement.test.mjs notifications.test.mjs"},"devDependencies":{"@electric-sql/pglite":"^0.6.4"}}

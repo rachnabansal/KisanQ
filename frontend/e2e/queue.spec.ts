@@ -30,6 +30,17 @@ test("Farmer position and operator dispatch with a synthetic camera", async ({
           ),
         );
       const config = payload.config.postgres_changes[0];
+      if (config.table === "notifications") {
+        send(
+          "phx_reply",
+          {
+            status: "ok",
+            response: { postgres_changes: [{ ...config, id: 9 }] },
+          },
+          ref,
+        );
+        return;
+      }
       expect(config.filter).toBe("centre_id=eq.mandya");
       send(
         "phx_reply",

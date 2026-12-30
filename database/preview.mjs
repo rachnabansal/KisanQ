@@ -4,9 +4,9 @@ import { readFile } from "node:fs/promises";
 
 export async function createPreview() {
   const db = new PGlite();
-  await db.exec(`create role anon; create role authenticated;
+  await db.exec(`create role service_role; create role anon; create role authenticated;
  create schema auth;
- create table auth.users(id uuid primary key default gen_random_uuid());
+ create table auth.users(phone text,phone_confirmed_at timestamptz,id uuid primary key default gen_random_uuid());
  create function auth.uid() returns uuid language sql as $$ select current_setting('app.uid',true)::uuid $$;
  grant usage on schema auth to authenticated;`);
   for (const file of [
@@ -14,6 +14,7 @@ export async function createPreview() {
     "migrations/002_visits.sql",
     "migrations/003_queue.sql",
     "migrations/004_procurement.sql",
+    "migrations/005_notifications.sql",
     "seeds/demo.sql",
   ]) {
     await db.exec(await readFile(new URL(file, import.meta.url), "utf8"));
@@ -65,6 +66,9 @@ export async function createPreview() {
     );
   }
   const statements = {
+    inbox_snapshot: ["select public.inbox_snapshot() result", []],
+    read_alerts: ["select public.read_alerts($1) result", ["p_id"]],
+    sms_preference: ["select public.sms_preference($1) result", ["p_enabled"]],
     procurement_report: ["select public.procurement_report() result", []],
     decide_procurement: [
       "select public.decide_procurement($1,$2,$3,$4,$5,$6,$7) result",
