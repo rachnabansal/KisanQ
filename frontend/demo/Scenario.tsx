@@ -53,10 +53,9 @@ export function Scenario({ role }: { role: Role }) {
           </div>
         </div>
         <p aria-live="polite" className="sr-only">
-          {ahead} ahead · {counters} active{" "}
-          {counters === 1 ? "counter" : "counters"} ·{" "}
-          <strong>{wait({ ahead, counters, minutes })} min predicted</strong> ·{" "}
-          {minutes} min standard estimate
+          {called
+            ? "KQ-0027 called to counter 1"
+            : `${ahead} ahead · ${counters} active ${counters === 1 ? "counter" : "counters"} · ${predicted} min predicted · ${minutes} min standard estimate`}
         </p>
         <p className="explain">
           {called

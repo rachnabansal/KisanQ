@@ -99,7 +99,7 @@ export function reviewerData() {
         accepted: a.p_accepted,
         grade: a.p_grade,
         rate: a.p_rate,
-        reason: a.p_reason,
+        reason: ok ? null : a.p_reason,
         amount: ok ? total(String(a.p_accepted), String(a.p_rate)) : null,
         decided: now(),
         payment: ok ? "pending" : null,

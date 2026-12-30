@@ -42,12 +42,20 @@ test("Static reviewer journey works without API, auth or shared state", async ({
   await shot("operator");
   for (let n = 0; n < 6; n++) await click("Serve next person");
   await click("Call KQ-0027");
+  await expect(page.locator(".sr-only[aria-live]")).toHaveText(
+    "KQ-0027 called to counter 1",
+  );
   await page.getByLabel("Measured weight").fill("448");
-  await page.getByLabel("Accepted weight").fill("440");
-  await page.getByLabel("Rate (").fill("25");
+  await page.getByLabel("Quality grade").selectOption("Unfit");
+  await page.getByLabel("Rejection reason").fill("Draft rejection");
+  await page.getByLabel("Quality grade").selectOption("A");
+  await page.getByLabel("Accepted weight").fill("440.50");
+  await page.getByLabel("Rate (").fill("25.25");
   await click("Approve");
   await click("Confirm");
   await expect(page.locator(".record")).toContainText("Payment · Pending");
+  await expect(page.locator(".record")).toContainText("11,122.63");
+  await expect(page.locator(".record")).not.toContainText("Draft rejection");
   await click("Farmer");
   await expect(page.locator(".ticket")).toContainText("Proceed to counter 1");
   await page.locator(".bell").click();
@@ -108,6 +116,7 @@ if (process.env.REVIEW_LIVE) {
   test("Public release loads centres from Render and links to the demo", async ({
     page,
   }) => {
+    test.setTimeout(90_000);
     const response = page.waitForResponse(
       "https://kisanq-api.onrender.com/api/v1/centres",
       { timeout: 65000 },
@@ -118,7 +127,9 @@ if (process.env.REVIEW_LIVE) {
     expect(result.headers()["access-control-allow-origin"]).toBe(
       "https://kisanq.pages.dev",
     );
-    await expect(page.locator(".role").first()).toBeVisible();
+    const centres = await result.json();
+    expect(centres.length).toBeGreaterThan(0);
+    await expect(page.getByText(centres[0].name, { exact: true }).first()).toBeVisible();
     await page.goto("/");
     await page.getByRole("link", { name: /Try interactive demo/ }).click();
     await expect(page.locator(".suggestion")).toBeVisible();

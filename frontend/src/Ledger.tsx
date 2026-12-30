@@ -172,7 +172,7 @@ export function Ledger({ role, t, rpc }: Props) {
             p_grade: grade,
             p_accepted: stage === "approved" ? Number(accepted) : null,
             p_rate: stage === "approved" ? Number(rate) : null,
-            p_reason: reason.trim() || null,
+            p_reason: reject ? reason.trim() : null,
           }
         : {
             p_id: row.id,
