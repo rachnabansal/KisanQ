@@ -1,4 +1,4 @@
-import { load as forecast } from "./ml/predict";
+import { recommend } from "./ml/predict";
 import { Position } from "./Queue";
 import { useState, useEffect } from "react";
 import { QRCodeSVG } from "qrcode.react";
@@ -100,15 +100,7 @@ export function Visits({ initial, t, lang }: Props) {
     ) ||
     days[0];
   const today = matching.filter((s) => day(s.starts_at) === selectedDate);
-  const now = Date.now();
-  const eligible = today.filter((s) => !s.mine && s.remaining > 0);
-  const supported = eligible.every((s) => forecast(s, now) !== null);
-  const rank = (s: Slot) =>
-    supported ? forecast(s, now)! : 1 - s.remaining / s.capacity;
-  const best = eligible.sort(
-    (a, b) =>
-      rank(a) - rank(b) || Date.parse(a.starts_at) - Date.parse(b.starts_at),
-  )[0];
+  const { eligible, supported, rank, best } = recommend(today);
   const selected = today.find(
     (s) => s.slot_id === choice && !s.mine && s.remaining > 0,
   );

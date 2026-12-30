@@ -25,6 +25,20 @@ export type WindowData = {
   crop: string;
   slot_id: string;
 };
+export function recommend<Slot extends WindowData & { mine?: boolean }>(
+  today: Slot[],
+) {
+  const now = Date.now();
+  const eligible = today.filter((s) => !s.mine && s.remaining > 0);
+  const supported = eligible.every((s) => load(s, now) !== null);
+  const rank = (s: Slot) =>
+    supported ? load(s, now)! : 1 - s.remaining / s.capacity;
+  const best = eligible.sort(
+    (a, b) =>
+      rank(a) - rank(b) || Date.parse(a.starts_at) - Date.parse(b.starts_at),
+  )[0];
+  return { eligible, supported, rank, best };
+}
 export function load(s: WindowData, now = Date.now()) {
   const offset = 330 * 60000,
     day = 86400000;

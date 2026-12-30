@@ -20,6 +20,17 @@ export function Forecast({
       active = false;
     };
   }, []);
+  return <Outlook t={t} slots={slots} error={error} />;
+}
+export function Outlook({
+  t,
+  slots,
+  error = false,
+}: {
+  t: (a: string, b: string, c: string) => string;
+  slots?: WindowData[];
+  error?: boolean;
+}) {
   const now = Date.now();
   const rows = slots
     ?.map((s) => ({ s, p: load(s, now) }))

@@ -1,3 +1,4 @@
+import { Scenario } from "./Scenario";
 import { Inbox } from "../src/Inbox";
 import { createRoot } from "react-dom/client";
 import { useState } from "react";
@@ -33,6 +34,7 @@ function Preview() {
           Synthetic records · No SMS or money transfers · Changes last until
           server restart
         </p>
+        <Scenario role={role} />
         {role === "farmer" && (
           <Inbox
             t={(en) => en}
