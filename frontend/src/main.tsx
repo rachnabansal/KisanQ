@@ -92,7 +92,8 @@ function App() {
   const load = async () => {
     setStatus("loading");
     try {
-      const res = await fetch("/api/v1/centres", {
+      const origin = import.meta.env.VITE_API_ORIGIN || "";
+      const res = await fetch(origin + "/api/v1/centres", {
         signal: AbortSignal.timeout(8500),
       });
       if (!res.ok) throw Error();
