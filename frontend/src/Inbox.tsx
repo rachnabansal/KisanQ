@@ -8,7 +8,7 @@ import {
 } from "lucide-react";
 import "./inbox.css";
 
-type Alert = {
+export type Alert = {
   id: string;
   event: string;
   message: string;

@@ -18,6 +18,7 @@ export function wait({
     : Math.max(0, Math.round(score(weights.wait, [ahead / c, 1 / c, m])));
 }
 export type WindowData = {
+  centre_id?: string;
   starts_at: string;
   capacity: number;
   remaining: number;

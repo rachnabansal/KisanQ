@@ -10,6 +10,7 @@ const { rpc } = await createPreview();
 const server = await createServer({
   root: fileURLToPath(new URL("../", import.meta.url)),
   configFile: false,
+  define: { "import.meta.env.SQL_PREVIEW": "true" },
   envDir: false,
   server: { host, port, strictPort: true, cors: false, open: false },
   plugins: [

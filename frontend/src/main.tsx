@@ -101,6 +101,20 @@ function App() {
       setCentres(rows);
       setStatus("ok");
     } catch {
+      // Static hosts can use the same RLS-protected public directory without an API proxy.
+      if (import.meta.env.PROD && supabase) {
+        const { data, error } = await supabase
+          .from("procurement_centres")
+          .select("id,code,name,district,state")
+          .eq("active", true)
+          .order("name")
+          .abortSignal(AbortSignal.timeout(6500));
+        if (!error && Array.isArray(data)) {
+          setCentres(data);
+          setStatus("ok");
+          return;
+        }
+      }
       setStatus("error");
     }
   };
@@ -234,6 +248,14 @@ function App() {
                     {find}
                   </a>
                 </div>
+                <a className="tryDemo" href="/demo/">
+                  {t(
+                    "Try interactive demo",
+                    "इंटरैक्टिव डेमो देखें",
+                    "ಪ್ರಾತ್ಯಕ್ಷಿಕೆ ಪ್ರಯತ್ನಿಸಿ",
+                  )}{" "}
+                  →
+                </a>
               </div>
               <img src="/fields.svg" alt="" />
             </section>

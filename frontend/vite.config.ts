@@ -8,6 +8,14 @@ const proxy = { "/api": "http://127.0.0.1:8000" };
 
 export default defineConfig({
   resolve: { alias: { "@": fileURLToPath(new URL("./src", import.meta.url)) } },
+  build: {
+    rollupOptions: {
+      input: {
+        main: fileURLToPath(new URL("./index.html", import.meta.url)),
+        demo: fileURLToPath(new URL("./demo/index.html", import.meta.url)),
+      },
+    },
+  },
   server: { proxy },
   preview: { proxy },
   plugins: [
@@ -22,7 +30,7 @@ export default defineConfig({
       },
       workbox: {
         globPatterns: ["**/*.{html,js,css,svg,woff2}"],
-        navigateFallbackDenylist: [/^\/api\//],
+        navigateFallbackDenylist: [/^\/(api|demo)(\/|$)/],
       },
     }),
   ],

@@ -1,5 +1,24 @@
 # KisanQ
 
+## Try the interactive reviewer demo
+
+No account, API, database or SMS setup is needed for the demo. From the repository root run the following with Node 26.
+
+```powershell
+npm.cmd ci --prefix frontend
+npm.cmd run build --prefix frontend
+npm.cmd run preview --prefix frontend -- --host 127.0.0.1 --port 4173
+```
+
+Open [the reviewer demo](http://127.0.0.1:4173/demo/) or use **Try interactive demo** on the homepage. All data is fictional and resets on reload.
+
+1. As Farmer, choose **Book 14:00** for the Mandya Paddy example. Try a payment question in the assistant.
+2. As Operator, set two counters. Compare the wait forecast, serve six people and call KQ-0027. Switch back to Farmer for the counter assignment.
+3. Inspect a separate completed visit, KQ-0021, using fictional weights and rates. See the decision in the farmer inbox. No transfer or text is sent.
+4. As Admin, compare booked capacity and predicted arrivals, then filter to Mandya. **Reset demo** restores the starting data.
+
+[Release checklist](docs/release.md) · [Evidence pack](codex-evidence/SUMMARY.md)
+
 ## Notifications
 
 Open **Farmer → Notifications** to filter updates, mark them read or set an SMS preference. The [local demo](#try-phase-7-locally-without-an-sms-account) uses fictional records and never sends a text. [Screenshot gallery](codex-evidence/stages/05-test.md#phase-8) · [Worker configuration](docs/supabase.md#notifications)
@@ -8,7 +27,7 @@ The original Supabase project now has migrations 001–005. In-app updates are c
 
 ## Try Phase 7 locally without an SMS account
 
-Use Node 26 and npm from the repository root. The separate validation server runs all four migrations on disposable in-memory PostgreSQL and seeds fictional visits. It has no Supabase credentials, sends no messages and cannot transfer money.
+Use Node 26 and npm from the repository root. The separate validation server runs all five migrations on disposable in-memory PostgreSQL and seeds fictional visits. It has no Supabase credentials, sends no messages and cannot transfer money.
 
 ```powershell
 npm.cmd ci --prefix database

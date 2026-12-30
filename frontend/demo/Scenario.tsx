@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Outlook } from "../src/Forecast";
+import { Outlook } from "../src/Outlook";
 import { Assistant } from "../src/Assistant";
 import { recommend, wait } from "../src/ml/predict";
 import type { Role } from "../src/Ledger";
@@ -20,24 +20,79 @@ export function Scenario({ role }: { role: Role }) {
   const [ahead, set] = useState(6);
   const [counters, staff] = useState(1);
   const [lang, select] = useState(0);
+  const [ticket, book] = useState("");
+  const [called, call] = useState(false);
   const slots = schedule();
+  const visit = slots.find((s) => s.slot_id === ticket);
+  if (visit) visit.remaining--;
   const options = slots.slice(0, 3);
   const { best, rank } = recommend(options);
   const minutes = 5 * Math.floor((ahead + counters) / counters);
+  const predicted = wait({ ahead, counters, minutes })!;
+  const baseline = wait({ ahead, counters: 1, minutes: 5 * (ahead + 1) })!;
   if (role === "admin") return <Outlook slots={slots} t={(en) => en} />;
   return (
     <>
       <section className="card detail">
-        <small>AI simulation · Mandya · Paddy</small>
-        <h2>Queue forecast</h2>
-        <p aria-live="polite">
+        <small>Mandya · Paddy · Queue simulation</small>
+        <h2>
+          {role === "operator" ? "Plan counter staffing" : "Plan your visit"}
+        </h2>
+        <div className="callout">
+          <div>
+            <small>Predicted wait</small>
+            <b>{called ? "Called" : predicted + " min"}</b>
+          </div>
+          <div>
+            <small>People ahead</small>
+            <b>{ahead}</b>
+          </div>
+          <div>
+            <small>Active counters</small>
+            <b>{counters}</b>
+          </div>
+        </div>
+        <p aria-live="polite" className="sr-only">
           {ahead} ahead · {counters} active{" "}
           {counters === 1 ? "counter" : "counters"} ·{" "}
           <strong>{wait({ ahead, counters, minutes })} min predicted</strong> ·{" "}
           {minutes} min standard estimate
         </p>
-        {role === "operator" && (
-          <div className="pair">
+        <p className="explain">
+          {called
+            ? "Demo token KQ-0027 has been called to counter 1."
+            : counters > 1
+              ? Math.max(0, baseline - predicted) +
+                " min shorter than the one-counter forecast. Simulated estimate only."
+              : "Try two counters in Operator to compare waiting times."}
+        </p>
+        {visit && (
+          <div className="ticket" role="status">
+            <strong>
+              KQ-0027 · {visit.starts_at.slice(11, 16)} IST tomorrow
+            </strong>
+            <p>
+              {called
+                ? "Proceed to counter 1"
+                : "Previewing the queue after check-in"}
+            </p>
+            {role === "farmer" && !called && (
+              <button className="outline" onClick={() => book("")}>
+                Cancel sample visit
+              </button>
+            )}
+            {role === "operator" && !called && (
+              <button
+                className="btn"
+                onClick={() => (ahead ? set(ahead - 1) : call(true))}
+              >
+                {ahead ? "Serve next person" : "Call KQ-0027"}
+              </button>
+            )}
+          </div>
+        )}
+        {role === "operator" && !called && (
+          <div className="staffing">
             <label>
               People ahead{" "}
               <input
@@ -67,21 +122,35 @@ export function Scenario({ role }: { role: Role }) {
             <h3>Tomorrow · Estimated arrivals</h3>
             <div className="grid3">
               {options.map((s) => (
-                <article key={s.slot_id}>
+                <article
+                  className={best === s && !visit ? "suggestion" : ""}
+                  key={s.slot_id}
+                >
                   <b>{s.starts_at.slice(11, 16)} IST</b>
                   <p>{s.remaining}/20 available</p>
                   {!s.remaining
                     ? "Full"
                     : Math.round(rank(s) * 100) + "% forecast"}
-                  {best === s && (
+                  {best === s && !visit && (
                     <p>
                       <strong>Recommended</strong>
                     </p>
                   )}
+                  {!visit && s.remaining > 0 && (
+                    <button
+                      className={best === s ? "btn" : "outline"}
+                      onClick={() => {
+                        book(s.slot_id);
+                        call(false);
+                      }}
+                    >
+                      Book {s.starts_at.slice(11, 16)}
+                    </button>
+                  )}
                 </article>
               ))}
             </div>
-            <label>
+            <label className="languageChoice">
               Assistant language{" "}
               <select value={lang} onChange={(e) => select(+e.target.value)}>
                 <option value={0}>English</option>

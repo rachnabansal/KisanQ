@@ -868,3 +868,124 @@ button:disabled {
 .detail article .row {
   flex-wrap: wrap;
 }
+.tryDemo {
+  display: inline-block;
+  font-weight: 800;
+  color: #145838;
+  margin-top: 20px;
+  text-decoration: underline;
+  text-underline-offset: 5px;
+}
+.filterBar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.outlook strong,
+.tour strong {
+  margin-top: 0;
+}
+.filterBar select,
+.languageChoice select {
+  appearance: auto;
+  width: auto;
+}
+.filterBar select {
+  padding: 10px 12px;
+  background: white;
+  border: 1px solid #b2c6b5;
+  border-radius: 10px;
+  max-width: 100%;
+}
+.filterBar label {
+  min-width: 0;
+}
+.detail .filterBar button {
+  margin: 0;
+}
+.kpis,
+.loadGrid {
+  display: grid;
+  gap: 14px;
+  margin: 20px 0;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+.kpis div {
+  background: #eff5ec;
+  padding: 18px;
+  border-radius: 14px;
+  font-size: 14px;
+  font-weight: 650;
+}
+.kpis b {
+  display: block;
+  font-size: 26px;
+}
+.kpis div:last-child {
+  background: #fff2d7;
+  color: #804300;
+}
+.centreBars > div {
+  display: grid;
+  align-items: center;
+  grid-template-columns: 1fr 3fr 1fr;
+  gap: 16px;
+  margin: 12px 0;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+.centreBars span,
+.centreBars i {
+  height: 10px;
+  background: #e8eee7;
+  border-radius: 7px;
+  display: block;
+}
+.centreBars i {
+  background: #287653;
+}
+.loadGrid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.outlook .loadGrid article {
+  padding: 16px;
+  border: 1px solid #dae5da;
+  border-radius: 14px;
+}
+.outlook .loadGrid .row,
+.outlook .loadGrid p {
+  margin: 6px 0;
+  font-size: 14px;
+}
+.outlook .busySlot strong {
+  color: #934a00;
+}
+.outlook .busySlot progress {
+  accent-color: #b4690c;
+}
+@media (max-width: 760px) {
+  .kpis {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .kpis div {
+    padding: 12px;
+    overflow-wrap: anywhere;
+  }
+  .kpis b {
+    font-size: 19px;
+  }
+  .loadGrid {
+    grid-template-columns: 1fr;
+  }
+  .centreBars > div {
+    grid-template-columns: 1fr auto;
+    gap: 6px;
+  }
+  .centreBars span {
+    grid-row: 2;
+    grid-column: span 2;
+  }
+}

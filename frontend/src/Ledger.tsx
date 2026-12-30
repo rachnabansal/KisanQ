@@ -10,7 +10,7 @@ import "./ledger.css";
 
 export type Role = "farmer" | "operator" | "admin";
 type T = (en: string, hi: string, kn: string) => string;
-type Row = {
+export type Row = {
   id: string;
   token: string;
   centre: string;
@@ -51,7 +51,7 @@ const stamp = (s: string) =>
     minute: "2-digit",
   }) + " IST";
 const token = (r: Row) => "KQ-" + r.token.padStart(4, "0");
-function total(weight: string, rate: string) {
+export function total(weight: string, rate: string) {
   weight = weight.replace(/^\./, "0.");
   rate = rate.replace(/^\./, "0.");
   const cents = (s: string) =>
