@@ -1,5 +1,22 @@
 # KisanQ evidence manifest
 
+## Phase 10 and hosting · main · af713a6
+
+[Live reviewer demo](https://kisanq.pages.dev/demo/) · [Application](https://kisanq.pages.dev/) · [API health](https://kisanq-api.onrender.com/api/v1/health) · [Release checklist](../docs/release.md)
+
+| Stage | Scope and decision | Evidence |
+| --- | --- | --- |
+| Understand | Remove account and backend prerequisites for judges | [Prompt record](stages/05-test.md#phase-10) |
+| Plan | Separate ephemeral records from the connected app | [Boundaries](../docs/release.md#boundaries) |
+| Build | Share forecast logic across both entries | [Dashboard](../frontend/src/Outlook.tsx) and [simulation](../frontend/demo/Scenario.tsx) |
+| Debug | Correct clipped selector and verify recovery from initial 522 | [Notes](stages/05-test.md#phase-10) |
+| Test | 20 local tests and production build | [Checks](verification/phase10/checks.txt) |
+| Review | Four public demo screenshots with synthetic records | [Farmer](verification/phase10/farmer.png) · [Operator](verification/phase10/operator.png) · [Admin](verification/phase10/admin.png) · [Mobile](verification/phase10/mobile.png) |
+| Ship | Pages direct upload and Render Free | [Release log](stages/07-ship.md#public-release) |
+| Automate | Repeatable live checks | [Script](../frontend/e2e/reviewer.spec.ts) · [Output](verification/phase10/live.txt) |
+
+Codex, GPT-6 family. Exact runtime ID and effort were unavailable. No effort change was observed. The two earlier local-only follow-ups below were included in this publication.
+
 ## Phase 9 · Forecasts and email access · main · 3d76070
 
 [Stage log and five reviewed screenshots](stages/05-test.md#phase-9) · [Synthetic evaluation](verification/phase9/metrics.json) · [Test and build output](verification/phase9/checks.txt) · [Training](../ml/train.py) · [Browser inference](../frontend/src/ml) · [Email and language tests](../frontend/e2e/phase9.spec.ts)
@@ -83,3 +100,7 @@ Branch main · tested source `762d82d5cada75ef42f3bda0c97897d604d1db16`. The evi
 - [ ] Check the [public repository](https://github.com/rachnabansal/KisanQ) against the submitted release. No public app deployment yet.
 
 For local recovery use a fresh checkout of the tested baseline. See [hosted recovery](../docs/supabase.md).
+
+[Local AI validation scenario](stages/05-test.md#role-scenario) · ba60075 · local only
+
+[Email throttling and retry](stages/05-test.md#signup-retry) · d2bbfb5 · local only

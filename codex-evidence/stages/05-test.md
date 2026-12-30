@@ -207,3 +207,36 @@ Reviewed synthetic browser fixtures at the tested revision.
 ![Admin outlook sorted by predicted arrivals as a share of capacity](../verification/phase9/forecast.png)
 
 Hosted settings indicated email enabled with confirmation required. No real signup, delivery, redirect, SMS or deployment test. No schema or hosted writes. User action for production is to verify redirect URLs and mailbox delivery. Separate identities retain separate histories. Roll back by reverting 3d76070 to restore 782c456 application behaviour.
+
+## Role scenario
+
+Local revision ba60075. Request “I have updated the Site URL and Redirect URLs in Supabase. Can you add sample data for me to validate all the AI features and let me know how to log in as Admin and Operator?”
+
+Codex, exact effort unavailable. SQL editor confirmed 12 additional demo slots with conflicts skipped and no staff profiles. No staff accounts created. Local simulation only for congestion and counter changes. [Scenario test](../../frontend/demo-tests/ai.spec.ts) checked the predicted change from 43 to 21 minutes, afternoon recommendation, payment help and admin staffing advice. Scoped the receipt test to ledger articles after new slot cards caused a selector collision. Database 3, backend 5, UI 6 and demo 3 passed. Frontend build passed. No hosted staff sign-in tested.
+
+## Signup retry
+
+d2bbfb5 · Hosted Auth reported HTTP 429. The initial simulated rejection lacked the SDK error code, so the localized handler also recognizes the email limit message. Six browser tests passed including a mocked retry. Build passed. Database and backend checks passed during diagnosis. Live delivery remains unverified.
+
+## Phase 10
+
+> Let's proceed with Phase 10 – Production readiness, enhanced Admin analytics and interactive reviewer demo as recommended. Update the Codex evidence pack with screenshots and publish the changes to GitHub.
+
+> Also deploy Cloudflare Pages and the Render API
+
+> Yes, update Supabase redirects
+
+Deployed application revision af713a6359402b375ffd8da80621097b5041374b. The companion evidence commit includes the live Playwright configuration. Used AGENTS.md, local shell, browser automation and screenshot capture guidance. No subagents. Codex GPT-6 family, exact ID and effort unavailable. The user supplied signed-in sessions and approved deployment and Auth changes. No addresses, dashboard exports or credentials are included.
+
+The old SQL fixture server was local only. A second static entry provides disposable browser records and reuses the display components. The home page can retrieve the public directory through Supabase when the API is unavailable. Kept the independent SQL fixture and database tests for access checks. Static role switching does not validate hosted authorization.
+
+[Local results](../verification/phase10/checks.txt) cover npm.cmd test in database (3), uv run python -m pytest -q in backend (6), frontend production build, test:ui (8) and test:demo (3). First visual review found clipped centre options. Restored native select sizing and reran narrow-width checks. The initial archive scan matched a literal SDK prefix. Checked the context and scanned for populated secret keys before publishing. [Live results](../verification/phase10/live.txt) cover demo isolation, reset and the public API from the real Pages origin.
+
+Reviewed public screenshots from the production Playwright journey. These use the same fictional example throughout.
+
+![Farmer chooses between three windows with one sold out](../verification/phase10/farmer.png)
+![Second counter changes the model estimate from 43 to 21 minutes](../verification/phase10/operator.png)
+![After booking, 58 of 80 places are booked and two windows exceed the forecast threshold](../verification/phase10/admin.png)
+![Mandya filter on a 390 pixel screen shows 45 of 60 booked](../verification/phase10/mobile.png)
+
+The forecast difference is simulated. Receipt actions use separate historical visits. No real payment, SMS, email confirmation, authenticated multi-session queue or staff sign-in was exercised on the public release.

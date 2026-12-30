@@ -1,0 +1,11 @@
+
+> test:ui
+> playwright test --timeout=75000
+
+
+Running 2 tests using 1 worker
+
+  ok 1 e2e\reviewer.spec.ts:2:1 › Static reviewer journey works without API, auth or shared state (2.4s)
+  ok 2 e2e\reviewer.spec.ts:108:3 › Public release loads centres from Render and links to the demo (3.1s)
+
+  2 passed (6.6s)

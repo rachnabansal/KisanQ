@@ -1,11 +1,15 @@
 import { expect, test } from "@playwright/test";
 test("Static reviewer journey works without API, auth or shared state", async ({
   page,
+  baseURL,
 }) => {
   const blocked: string[] = [];
   await page.route("**/*", (route) => {
     const u = new URL(route.request().url());
-    if (u.host !== "127.0.0.1:4192" || /^\/(api|demo-rpc)/.test(u.pathname)) {
+    if (
+      u.host !== new URL(baseURL!).host ||
+      /^\/(api|demo-rpc)/.test(u.pathname)
+    ) {
       blocked.push(u.pathname);
       return route.abort();
     }
@@ -99,3 +103,24 @@ test("Static home links to the demo and resolves the public directory when the A
   await page.getByRole("link", { name: /Try interactive demo/ }).click();
   await expect(page.locator(".suggestion")).toBeVisible();
 });
+
+if (process.env.REVIEW_LIVE) {
+  test("Public release loads centres from Render and links to the demo", async ({
+    page,
+  }) => {
+    const response = page.waitForResponse(
+      "https://kisanq-api.onrender.com/api/v1/centres",
+      { timeout: 65000 },
+    );
+    await page.goto("/#centres");
+    const result = await response;
+    expect(result.status()).toBe(200);
+    expect(result.headers()["access-control-allow-origin"]).toBe(
+      "https://kisanq.pages.dev",
+    );
+    await expect(page.locator(".role").first()).toBeVisible();
+    await page.goto("/");
+    await page.getByRole("link", { name: /Try interactive demo/ }).click();
+    await expect(page.locator(".suggestion")).toBeVisible();
+  });
+}

@@ -27,3 +27,11 @@ Supabase warned that RLS was missing. The migration enables it dynamically befor
 The first HTTP preview check used a reserved PowerShell variable. Renaming it allowed the check to complete. [Results](../verification/hosted.txt) include the real HTTP proxy path and a separate FastAPI TestClient run backed by live Supabase. No authenticated transactions or Realtime events were attempted. No public web app was deployed.
 
 [Source](../../docs/supabase.md) · [Local verification](../verification/local.txt) · [Metadata and recovery](../SUMMARY.md)
+
+## Public release
+
+Published application af713a6 from main using Cloudflare Pages direct upload (25 files) and a Render Free Python service. The first HTTP requests to Pages returned 522. Subsequent responses served the expected HTML and the public browser tests passed. Render health returned ok and the centres endpoint returned two results with the Pages origin allowed. Verified the live demo journey and responsive layouts without connecting it to hosted records. Updated Supabase Site URL and root redirect with user approval, retaining both localhost entries.
+
+[Public app](https://kisanq.pages.dev/) · [Demo](https://kisanq.pages.dev/demo/) · [API health](https://kisanq-api.onrender.com/api/v1/health) · [Rebuild and rollback](../../docs/release.md)
+
+This is the first public release. If recovery is necessary before a previous deployment exists, redeploy the tested artifacts or withdraw the affected site, and restore the previous localhost Auth destination if appropriate. No schema changes were made.

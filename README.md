@@ -1,5 +1,9 @@
 # KisanQ
 
+**[Try the live reviewer demo](https://kisanq.pages.dev/demo/)** · [Open KisanQ](https://kisanq.pages.dev/) · [API health](https://kisanq-api.onrender.com/api/v1/health) · [Review the evidence](codex-evidence/SUMMARY.md)
+
+![Reviewer booking and queue simulation](codex-evidence/verification/phase10/farmer.png)
+
 ## Try the interactive reviewer demo
 
 No account, API, database or SMS setup is needed for the demo. From the repository root run the following with Node 26.
