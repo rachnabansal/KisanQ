@@ -98,6 +98,17 @@ This diagram selects key fields. The [five migrations](../database/migrations) a
 - **Privacy.** Queue changes trigger a scoped refresh. The farmer sees a position, not the full roster. Inbox delivery and optional SMS consent are separate from phone authentication.
 - **Recovery.** See the [deployment and rollback checklist](release.md) and [database guide](supabase.md). Hosted writes require separate authorization.
 
+## Design decisions
+
+This Phase 13 review compares the implemented choices against alternatives using the same farmer outcomes as the [submission brief](submission.md).
+
+| Decision | Alternative considered in review | Benefit and cost |
+| --- | --- | --- |
+| Reserve a window, dispatch by check-in | Serve strictly by appointment time | A late vehicle cannot displace someone already waiting. A window cannot promise an exact service time. |
+| Lock the slot in PostgreSQL before counting bookings | Check remaining capacity only in the browser | Two devices can show the last place at once. The database serializes decisions for that slot, so one farmer may need to choose again. |
+| Predict locally from synthetic examples | Send queue inputs to a hosted model | The demo works without a prediction service. Calibration against real centre conditions is still needed. |
+| Keep the reviewer simulation separate from shared records | Give reviewers a shared authenticated account | Everyone can reset their own example. Separate tests must establish database isolation and concurrent booking behaviour. |
+
 ## What a centre pilot should measure
 
 Compare matched days by crop, centre and staffing. Measure median and 90th percentile minutes from check-in to first call, missed slots, peak queue size, absolute forecast error and time from approval to payment. Track sample sizes and missing timestamps. Use aggregated results with centre permission. No field measurements are claimed here.

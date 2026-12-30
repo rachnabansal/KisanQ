@@ -2,6 +2,12 @@
 
 **[Try the demo](https://kisanq.pages.dev/demo/) · [Video](../docs/KisanQ.webm) · [Submission brief](../docs/submission.md) · [Public app](https://kisanq.pages.dev/) · [Commit history](https://github.com/rachnabansal/KisanQ/commits/main/)**
 
+## Phase 13 · Judging readiness
+
+Start with the [farmer's problem](../README.md), then follow the [independent review and retest](stages/06-review.md#phase-13). The [Phase 13 record](exports/phase13.md) maps the five criteria to decisions, code and test evidence. The [workflow](../.github/workflows/validate.yml) runs on pushes and pull requests. [GitHub Actions results](https://github.com/rachnabansal/KisanQ/actions/workflows/validate.yml)
+
+The Phase 12 recording and Cloudflare deployment predate the Phase 13 fixes. No hosted farmer accounts or payment services were used to validate the changes.
+
 ## Phase 12 · Judge's guide
 
 The weights come from the supplied rubric. The deployed app is [af713a6](https://github.com/rachnabansal/KisanQ/commit/af713a6). Phase 12 repeated the checks on [66c1f40](https://github.com/rachnabansal/KisanQ/commit/66c1f40), which added release evidence and live tests. This submission changes only documentation, media and offline verification.
@@ -31,7 +37,7 @@ Phase 12 has one [exact request](exports/phase12.md#exact-request). Earlier prom
 
 ## Observed settings
 
-M1 means Codex, GPT-6 family. Exact model ID and reasoning effort were unavailable. No model or effort changes were observed, so there are no recorded escalation decisions. No subagents or Codex cloud sessions are claimed. Historical notes apply to their original revisions.
+For the historical entries through Phase 12, M1 means Codex, GPT-6 family. Exact per-turn model ID and reasoning effort were unavailable. No model or effort changes were observed, so there are no recorded escalation decisions. No subagents or Codex cloud sessions are claimed for those phases. Phase 13 documents its separate review below.
 
 Used deterministic SQL tests for capacity, centre isolation and finality. Used browser checks for role transitions, reload and mobile layout. Chose local predictions to avoid sending farmer questions or queue details to an external model. Reported model accuracy applies to simulations. The account-free reviewer path cannot establish hosted authentication behaviour.
 
@@ -141,3 +147,5 @@ For local recovery use a fresh checkout of the tested baseline. See [hosted reco
 [Local AI validation scenario](stages/05-test.md#role-scenario) · ba60075 · initially local, published with Phase 10
 
 [Email throttling and retry](stages/05-test.md#signup-retry) · d2bbfb5 · initially local, published with Phase 10
+
+[Pre-submission review](stages/06-review.md#pre-submission-review) of 40ef3e6 includes fresh local checks and thread-level model metadata.

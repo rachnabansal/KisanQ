@@ -1,14 +1,32 @@
-# KisanQ
+# KisanQ · Plan a crop delivery and follow it through payment
 
-A farmer can book a delivery window, see a queue estimate after check-in and follow the inspection and payment record. Operators dispatch by arrival order. Administrators can see where expected arrivals may require more staffing.
+Before loading a vehicle with paddy, a farmer needs to know when the procurement centre can take the crop. At the gate, the question changes to “How many people are ahead of me?” After inspection, it becomes “How much did they accept, what am I owed and has payment been recorded?”
+
+When arrivals bunch together, farmers can spend hours waiting with a loaded vehicle. Centre staff have to manage the crowd while answering those same questions. **KisanQ gives farmers a delivery window, a place in the queue and a receipt they can check later.** Centre teams can see demand before the rush and decide when to open another counter.
 
 **[Try the live reviewer demo](https://kisanq.pages.dev/demo/)** · [Open KisanQ](https://kisanq.pages.dev/) · [API health](https://kisanq-api.onrender.com/api/v1/health) · [Review the evidence](codex-evidence/SUMMARY.md)
 
 [Watch the captioned demo](https://raw.githubusercontent.com/rachnabansal/KisanQ/main/docs/KisanQ.webm) · [Transcript](docs/walkthrough.md) · [Submission brief](docs/submission.md) · [System and database diagrams](docs/architecture.md)
 
-![Reviewer booking and queue simulation](codex-evidence/verification/phase10/farmer.png)
+## What changes for a farmer?
 
-## Try the interactive reviewer demo
+| Moment | What the farmer sees | What the centre can do |
+| --- | --- | --- |
+| Before travel | Compare available windows for a crop, book or reschedule, and save a QR ticket. | Limit bookings to capacity and compare forecast arrivals across windows. |
+| At check-in | See the number ahead, an estimated wait and the assigned counter when called. | Check the ticket, serve arrivals in order and adjust active counters. |
+| After inspection | Check accepted weight, rate and total, or read the reason for rejection. Follow payment status in the inbox. | Record the decision and track the outcome of an external payment. |
+
+**A booking reserves capacity. Check-in determines queue order.** A farmer with an earlier booking cannot skip people already waiting. KisanQ records payment updates and does not transfer funds.
+
+## Try the decision at the centre
+
+In the [account-free demo](https://kisanq.pages.dev/demo/), book the 14:00 Paddy window. Six people are ahead. Switch to Operator and open a second counter. The forecast drops from **43 to 21 minutes**. Serve the six people and call the next token, then switch back to Farmer to see where to go.
+
+These figures come from a simulation. A [centre pilot](docs/architecture.md#what-a-centre-pilot-should-measure) would measure actual waiting times, missed appointments and forecast errors. No real farmer data is needed for the demo.
+
+![Farmer comparing delivery windows for paddy at Mandya](codex-evidence/verification/phase10/farmer.png)
+
+## Run the reviewer demo locally
 
 No account, API, database or SMS setup is needed for the demo. From the repository root run the following with Node 26.
 
@@ -27,7 +45,11 @@ Open [the reviewer demo](http://127.0.0.1:4173/demo/) or use **Try interactive d
 
 [Release checklist](docs/release.md) · [Evidence pack](codex-evidence/SUMMARY.md)
 
-## Notifications
+## Developer and deployment notes
+
+[Automated checks](.github/workflows/validate.yml) cover database permissions, competing bookings, API tests, the production build and browser workflows. [Validation record](codex-evidence/stages/06-review.md#phase-13) · [Design decisions](docs/architecture.md#design-decisions)
+
+### Notifications
 
 Open **Farmer → Notifications** to filter updates, mark them read or set an SMS preference. The [local demo](#try-phase-7-locally-without-an-sms-account) uses fictional records and never sends a text. [Screenshot gallery](codex-evidence/stages/05-test.md#phase-8) · [Worker configuration](docs/supabase.md#notifications)
 
@@ -59,7 +81,7 @@ In Farmer choose Email → Register with email, use at least eight characters, c
 
 Run `uv run --locked --group ml python ../ml/train.py` from backend to regenerate the synthetic history, coefficients and [metrics](codex-evidence/verification/phase9/metrics.json). Rebuild the frontend after training. Run `npm.cmd run test:ui` from frontend to exercise forecasts, multilingual help and email using isolated fixtures. See the [evaluation](codex-evidence/stages/05-test.md#phase-9) for assumptions. Predictions are experimental. No centre outcomes were used.
 
-A multilingual farmer procurement app. Centre search is public and requires the configured backend. Farmers with a verified phone or email and a completed profile can book, reschedule, cancel and print QR tickets against the configured database. [Sign-in walkthrough](codex-evidence/stages/05-test.md#phase-4) · [Booking walkthrough](codex-evidence/stages/05-test.md#phase-5).
+The connected app supports English, Hindi and Kannada. Farmers with a verified phone or email and a completed profile can book, reschedule, cancel and print QR tickets. [Sign-in walkthrough](codex-evidence/stages/05-test.md#phase-4) · [Booking walkthrough](codex-evidence/stages/05-test.md#phase-5).
 
 ![KisanQ landing page](codex-evidence/verification/ui/home.png)
 
