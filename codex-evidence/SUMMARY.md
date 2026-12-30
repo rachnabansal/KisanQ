@@ -2,11 +2,17 @@
 
 **[Try the demo](https://kisanq.pages.dev/demo/) · [Video](../docs/KisanQ.webm) · [Submission brief](../docs/submission.md) · [Public app](https://kisanq.pages.dev/) · [Commit history](https://github.com/rachnabansal/KisanQ/commits/main/)**
 
+## Phase 14 · Final live walkthrough
+
+Cloudflare Pages serves [c4b5aeb](https://github.com/rachnabansal/KisanQ/commit/c4b5aeb) at [kisanq.pages.dev](https://kisanq.pages.dev/). Both public browser checks passed after an initial Render 502. See the [release log and limitations](stages/07-ship.md#phase-14) and the [walkthrough test](../frontend/e2e/reviewer.spec.ts).
+
+[Farmer · 43 minutes](verification/phase14/farmer.png) · [Operator · 21 minutes](verification/phase14/operator.png) · [Admin · all centres](verification/phase14/admin.png) · [Mobile · Mandya](verification/phase14/mobile.png). All screenshots use fictional data and simulated forecasts.
+
 ## Phase 13 · Judging readiness
 
 Start with the [farmer's problem](../README.md), then follow the [independent review and retest](stages/06-review.md#phase-13). The [Phase 13 record](exports/phase13.md) maps the five criteria to decisions, code and test evidence. The [workflow](../.github/workflows/validate.yml) runs on pushes and pull requests. [GitHub Actions results](https://github.com/rachnabansal/KisanQ/actions/workflows/validate.yml)
 
-The Phase 12 recording and Cloudflare deployment predate the Phase 13 fixes. No hosted farmer accounts or payment services were used to validate the changes.
+The Phase 12 recording predates the Phase 13 fixes. Phase 14 deployed those fixes. No hosted farmer accounts or payment services were used to validate the changes.
 
 ## Phase 12 · Judge's guide
 

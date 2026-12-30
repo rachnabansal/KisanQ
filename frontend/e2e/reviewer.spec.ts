@@ -87,6 +87,11 @@ test("Static reviewer journey works without API, auth or shared state", async ({
       ).toBeTruthy();
     }
   }
+  await click("Book 14:00");
+  await expect(page.locator(".ticket")).toContainText("KQ-0027");
+  await page.reload();
+  await expect(page.locator(".suggestion")).toContainText("14:00");
+  await expect(page.locator(".ticket")).toHaveCount(0);
   expect(blocked).toEqual([]);
 });
 test("Static home links to the demo and resolves the public directory when the API fails", async ({
