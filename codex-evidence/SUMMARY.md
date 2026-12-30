@@ -1,5 +1,11 @@
 # KisanQ evidence manifest
 
+## Phase 8 · Notifications and hosted rollout · main · 905eb87
+
+[Three reviewed screenshots and rollout observations](stages/05-test.md#phase-8) · [Test log](verification/phase8-checks.txt) · [Inbox and consent tests](../database/notifications.test.mjs) · [Provider tests](../backend/tests/test_notifications.py) · [Worker guide](../docs/supabase.md#notifications)
+
+Stages 3–8 include private event alerts, consent, provider isolation, hosted permission checks, release and repeatable browser tests. Migrations 003–005 were published together. The earlier local-only notes below describe the state at those earlier commits. SMS delivery, authenticated hosted Realtime and scheduled production reminders were not exercised.
+
 ## Phase 7 · Procurement and payment tracking · main · f84da10
 
 [Inspection, payment, receipt and report gallery](stages/05-test.md#phase-7) · [Checks](verification/phase7-checks.txt) · [SQL](../database/migrations/004_procurement.sql) · [Local demo](../README.md#try-phase-7-locally-without-an-sms-account) · [End-to-end test](../frontend/demo-tests/procurement.spec.ts)

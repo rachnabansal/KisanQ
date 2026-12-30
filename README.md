@@ -1,5 +1,11 @@
 # KisanQ
 
+## Notifications
+
+Open **Farmer → Notifications** to filter updates, mark them read or set an SMS preference. The [local demo](#try-phase-7-locally-without-an-sms-account) uses fictional records and never sends a text. [Screenshot gallery](codex-evidence/stages/05-test.md#phase-8) · [Worker configuration](docs/supabase.md#notifications)
+
+The original Supabase project now has migrations 001–005. In-app updates are created by database events. External SMS and scheduled reminders need a separately configured backend worker. SMS sign-in is configured independently.
+
 ## Try Phase 7 locally without an SMS account
 
 Use Node 26 and npm from the repository root. The separate validation server runs all four migrations on disposable in-memory PostgreSQL and seeds fictional visits. It has no Supabase credentials, sends no messages and cannot transfer money.
@@ -16,7 +22,7 @@ Open [the demo](http://127.0.0.1:5174/demo/) using the exact loopback address. A
 
 [Queue walkthrough](codex-evidence/stages/05-test.md#phase-6) · [Queue migration notes](docs/supabase.md#queue-setup)
 
-The operator queue desk requires migration 003, which has only been run locally. The admin dashboard remains a preview.
+The operator queue desk requires migration 003. The admin overview still uses sample data.
 
 A multilingual farmer procurement app. Centre search is public and requires the configured backend. Farmers with a verified phone and profile can book, reschedule, cancel and print QR tickets against the configured database. [Sign-in walkthrough](codex-evidence/stages/05-test.md#phase-4) · [Booking walkthrough](codex-evidence/stages/05-test.md#phase-5).
 
@@ -58,4 +64,4 @@ Run `npm.cmd run build` in frontend to check TypeScript and generate the PWA in 
 
 ## Configuration
 
-See [Supabase setup](docs/supabase.md) and [Codex evidence](codex-evidence/SUMMARY.md). Browser tests use a separate build with synthetic accounts and queue events. Run `npm.cmd run test:demo` in frontend for the additional Phase 7 workflow. Notifications are pending.
+See [Supabase setup](docs/supabase.md) and [Codex evidence](codex-evidence/SUMMARY.md). Browser tests use a separate build with synthetic accounts and queue events. Run `npm.cmd run test:demo` in frontend for the procurement and inbox workflows.

@@ -135,3 +135,37 @@ The same sample purchase appears in the farmer history with its recorded status 
 The approval filter shows four purchases spanning two centres, with outstanding and paid totals.
 
 ![Report](../verification/phase7/report.png)
+
+## Phase 8
+
+Main · 905eb874abfc4c5237ffe067c37666793e7b8edc · Codex, GPT-6 family. Exact model ID and effort settings were unavailable. No model change observed.
+
+> Let's proceed with Phase 8 – SMS and Notifications. publish migrations to supabase. Update the Codex evidence pack with screenshots, publish the changes to GitHub . Stop the local preview for me
+
+Followed AGENTS.md. Used the computer-use skill for the signed-in dashboard and the screenshot capture skill with Playwright. The user asked for a cost comparison. SMS sending remained off. The first server stop request also targeted the regular app and API. Automatic approval review rejected it. The narrower action stopped only the requested preview. Temporary SQL and browser test servers were also closed.
+
+### Release observations
+
+The hosted preflight found the booking function and confirmed all three later migrations were pending. The SQL editor flagged the private outbox. Explicit RLS was added to the outbox before execution and synchronized to the versioned SQL. Migrations 003, 004 and 005 ran within one transaction. The results showed 11 public tables with RLS, 2 matching Realtime entries (queue_state and notifications), 11 expected functions, no authenticated execution of claim_sms and zero queued SMS rows.
+
+Read-only checks returned 200 for the public directory and 401 for anonymous reads of queue_state, notifications, procurements, payments, queue_board, inbox_snapshot and procurement_report. Phone authentication was disabled at verification. No provider worker or production schedule ran. No hosted user session, handset delivery or push notification was tested.
+
+[Local verification](../verification/phase8-checks.txt) covers three PostgreSQL tests, five Python tests including mocked Twilio and MSG91 requests, four UI workflows, two local demo workflows and the production build. The local test doubles do not send traffic to carriers. [Operational recovery](../../docs/supabase.md#notifications) covers stopping dispatch and reconciling submissions. Reverting frontend code alone will not undo the hosted schema.
+
+### Farmer inbox · desktop
+
+The inbox panel shows fictional procurement and payment updates with SMS off by default.
+
+![Desktop inbox](../verification/phase8/inbox.png)
+
+### Unread alerts · mobile
+
+The opt-in switch is stored in the test database. The simulation caption distinguishes it from a carrier delivery.
+
+![Mobile unread alerts](../verification/phase8/mobile.png)
+
+### Read state · mobile
+
+Marking all updates read clears the unread filter results. The browser test also checks persistence after reload.
+
+![Cleared unread list](../verification/phase8/read.png)

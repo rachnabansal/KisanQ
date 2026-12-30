@@ -1,14 +1,31 @@
 # KisanQ development database
 
+## Notifications
+
+Migrations 001–005 have been applied to the original project. On a fresh database apply the numbered files in order. [005_notifications.sql](../database/migrations/005_notifications.sql) creates alerts for new booking, queue, procurement and payment events. It does not backfill past activity. The inbox displays up to 100 recent alerts with Realtime refresh, a 30-second fallback and a manual refresh. Headings and controls use the selected language. Most event descriptions are English. No browser push permission is required.
+
+The farmer SMS switch records consent. It defaults to off. An opt-out skips waiting messages. Login OTP uses separate Supabase Auth settings. No third-party provider, paid account or recurring schedule was enabled during rollout.
+
+### Optional server worker
+
+Use a protected server environment. Never place provider credentials or a Supabase service key in Vite or source control. The worker reads backend/.env or environment variables. Copy variable names from [the backend template](../backend/.env.example). Leave both flags false to make no requests.
+
+1. Set SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY on the server only. Set RUN_VISIT_REMINDERS=true to generate a single reminder for each still-booked visit within 24 hours, at least an hour after booking. This can run while SMS is disabled.
+2. For SMS choose SMS_PROVIDER=twilio with account SID, auth token and a valid sender, or SMS_PROVIDER=msg91 with auth key and an approved template ID per listed event. MSG91 VAR1 is the formatted token. VAR2 is the time in IST for booking and reminder events or the counter for calls. Verify template approvals, rates, consent and destination support before use.
+3. Only after approval, set SEND_SMS=true. Run `uv run python -m app.notifications` from backend on a server scheduler, for example once a minute. Each invocation claims up to 25 eligible messages for confirmed Indian phone numbers. There is no scheduler inside FastAPI. Never run an enabled production worker as a test.
+4. Review kisanq_private.sms_outbox states with a trusted database administrator. Submitted means the provider accepted a request. The worker does not track carrier delivery receipts. Verify failed and ambiguous claimed submissions with the provider before retrying. Claims are not automatically replayed. Queue notices expire after five minutes, other alerts after one hour. Opting out does not recall a request already submitted.
+
+To disable delivery, stop the scheduler and set both flags false. Preserve inbox records and reconcile in-flight claims. Use a reviewed follow-up migration for database changes.
+
 ## Procurement and payments
 
-[Migration 004](../database/migrations/004_procurement.sql) is local only. For a future hosted rollout, review 003 and 004 together and apply them in order after approval. The local demo uses the same SQL with simulated identities. No hosted migration has been performed for either phase.
+[Migration 004](../database/migrations/004_procurement.sql) was applied with 003 and 005 during Phase 8. The local demo uses the same SQL with simulated identities.
 
 Operators can inspect in-service or completed tokens for their centre. Grade A, B or C approves the accepted weight at an operator-entered INR/kg rate after confirmation. Unfit requires a rejection reason. These are demonstration categories and rates. Decisions cannot be overwritten through the app. An approval creates a pending payment. Centre operators and admins can record processing, failure, retry and paid status. A paid record needs a unique external reference and is final. The app records external outcomes only. It has no bank integration. Farmers see their own records. Refresh the view to retrieve changes from other sessions.
 
 ## Queue setup
 
-[003_queue.sql](../database/migrations/003_queue.sql) follows 002. It has only been applied to the disposable local test database. Until enabled on a project, the queue desk reports setup pending. Existing booking and QR functions remain available.
+[003_queue.sql](../database/migrations/003_queue.sql) follows 002. It was applied to the original hosted project during Phase 8. Until enabled on other projects, the queue desk reports setup pending.
 
 For a future hosted rollout, apply 003 once after backup and check that queue_state is in the Realtime publication. Test a same-day ticket using separate farmer and assigned operator accounts. Use HTTPS or localhost with camera permission, or enter a token manually. Check-in accepts the booking day in India time. Operators dispatch by arrival order across the centre. Rejoining places a missed token at the back. Counters start at one and can be paused at zero after service finishes. Unresolved entries remain until processed. Completing queue service does not approve procurement.
 
