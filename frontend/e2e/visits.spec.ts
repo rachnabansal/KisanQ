@@ -5,6 +5,7 @@ test("Recommend, book, restore, change and cancel a visit", async ({
 }) => {
   await fakeAuth(page, true);
   await page.route("**/api/v1/centres", (r) => r.fulfill({ json: [] }));
+  await page.clock.setFixedTime(new Date("2030-01-11T00:00:00Z"));
   const slots = [3, 17, 0].map((remaining, i) => ({
     centre_id: "demo",
     centre: "Mandya Demo Centre",
@@ -84,6 +85,11 @@ test("Recommend, book, restore, change and cancel a visit", async ({
   await expect(page.locator(".window").last()).toBeDisabled();
   const recommended = page.getByRole("button", { name: /Recommended/ });
   await expect(recommended).toContainText("14:00");
+  await expect(recommended).toContainText("Synthetic forecast");
+  if (process.env.AI_CAPTURE)
+    await recommended
+      .locator("..")
+      .screenshot({ path: process.env.AI_CAPTURE + "/slots.png" });
   await recommended.click();
   await shot("slots");
   const click = (name: string) =>

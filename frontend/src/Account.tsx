@@ -18,7 +18,169 @@ type Props = {
 };
 const languages = ["en", "hi", "kn"];
 
-function Login({ t, role, label }: Omit<Props, "children" | "lang">) {
+function Login(props: Omit<Props, "children" | "lang">) {
+  const { t, role, label } = props;
+  const [emailMode, mode] = useState(false);
+  const [signup, register] = useState(false);
+  const [busy, lock] = useState(false);
+  const [notice, notify] = useState("");
+  const [error, fail] = useState("");
+  const clear = () => {
+    notify("");
+    fail("");
+  };
+  const methods = (
+    <div className="methods">
+      <button
+        type="button"
+        disabled={busy}
+        aria-pressed={!emailMode}
+        onClick={() => {
+          clear();
+          mode(false);
+          register(false);
+        }}
+      >
+        {t("Phone", "फ़ोन", "ಫೋನ್")}
+      </button>
+      <button
+        type="button"
+        disabled={busy}
+        aria-pressed={emailMode}
+        onClick={() => {
+          clear();
+          mode(true);
+        }}
+      >
+        {t("Email", "ईमेल", "ಇಮೇಲ್")}
+      </button>
+    </div>
+  );
+  if (!emailMode) return <PhoneLogin {...props} methods={methods} />;
+  return (
+    <form
+      className="auth card"
+      onSubmit={async (e) => {
+        e.preventDefault();
+        if (!db || busy) return;
+        const values = new FormData(e.currentTarget);
+        const credentials = {
+          email: String(values.get("email")).trim(),
+          password: String(values.get("password")),
+        };
+        lock(true);
+        clear();
+        try {
+          const { data, error } =
+            signup && role === "farmer"
+              ? await db.auth.signUp({
+                  ...credentials,
+                  options: {
+                    emailRedirectTo: location.origin + location.pathname,
+                  },
+                })
+              : await db.auth.signInWithPassword(credentials);
+          if (error) throw error;
+          if (!data.session) {
+            register(false);
+            notify(
+              t(
+                "Check your inbox for a confirmation link, then sign in here.",
+                "ईमेल में लिंक की पुष्टि करके लॉग इन करें।",
+                "ಇಮೇಲ್ ಲಿಂಕ್ ದೃಢೀಕರಿಸಿ ನಂತರ ಲಾಗಿನ್ ಮಾಡಿ.",
+              ),
+            );
+          }
+        } catch {
+          fail(
+            signup
+              ? t(
+                  "Registration unavailable. Check your details or try again later.",
+                  "पंजीकरण असफल। फिर प्रयास करें।",
+                  "ನೋಂದಣಿ ವಿಫಲವಾಗಿದೆ. ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.",
+                )
+              : t(
+                  "Check your email, password and email confirmation.",
+                  "ईमेल, पासवर्ड और पुष्टि जाँचें।",
+                  "ಇಮೇಲ್, ಪಾಸ್‌ವರ್ಡ್ ಮತ್ತು ದೃಢೀಕರಣ ಪರಿಶೀಲಿಸಿ.",
+                ),
+          );
+        } finally {
+          lock(false);
+        }
+      }}
+    >
+      <small>
+        <ShieldCheck />
+        {label}
+      </small>
+      <h2>
+        {signup
+          ? t("Create farmer account", "किसान खाता बनाएँ", "ರೈತ ಖಾತೆ ರಚಿಸಿ")
+          : t("Sign in to KisanQ", "KisanQ में लॉग इन करें", "KisanQ ಗೆ ಲಾಗಿನ್ ಮಾಡಿ")}
+      </h2>
+      {methods}
+      <label>
+        {t("Email address", "ईमेल पता", "ಇಮೇಲ್ ವಿಳಾಸ")}
+        <input type="email" name="email" autoComplete="email" required />
+      </label>
+      <label>
+        {t("Password", "पासवर्ड", "ಪಾಸ್‌ವರ್ಡ್")}
+        <input
+          key={String(signup)}
+          type="password"
+          name="password"
+          autoComplete={signup ? "new-password" : "current-password"}
+          minLength={signup ? 8 : 1}
+          required
+        />
+      </label>
+      {signup && (
+        <p>
+          {t(
+            "Use at least 8 characters. A new account has its own visit history.",
+            "कम से कम 8 अक्षर। नए खाते का इतिहास अलग होगा।",
+            "ಕನಿಷ್ಠ 8 ಅಕ್ಷರಗಳು. ಹೊಸ ಖಾತೆಗೆ ಪ್ರತ್ಯೇಕ ಇತಿಹಾಸವಿದೆ.",
+          )}
+        </p>
+      )}
+      {notice && <p role="status">{notice}</p>}
+      {(error || !db) && (
+        <p role="alert">
+          {error || t("Sign-in unavailable", "लॉगिन उपलब्ध नहीं", "ಲಾಗಿನ್ ಲಭ್ಯವಿಲ್ಲ")}
+        </p>
+      )}
+      <button className="btn" disabled={busy || !db}>
+        {busy
+          ? "…"
+          : signup
+            ? t("Create account", "खाता बनाएँ", "ಖಾತೆ ರಚಿಸಿ")
+            : t("Sign in", "लॉग इन", "ಲಾಗಿನ್")}
+      </button>
+      {role === "farmer" && (
+        <button
+          type="button"
+          disabled={busy}
+          onClick={() => {
+            register(!signup);
+            clear();
+          }}
+        >
+          {signup
+            ? t("Back to sign in", "लॉग इन पर वापस", "ಲಾಗಿನ್‌ಗೆ ಹಿಂತಿರುಗಿ")
+            : t("Register with email", "ईमेल से पंजीकरण", "ಇಮೇಲ್ ಮೂಲಕ ನೋಂದಣಿ")}
+        </button>
+      )}
+    </form>
+  );
+}
+
+function PhoneLogin({
+  t,
+  role,
+  label,
+  methods,
+}: Omit<Props, "children" | "lang"> & { methods: ReactNode }) {
   const [phone, setPhone] = useState("");
   const [sent, setSent] = useState(false);
   const [code, setCode] = useState("");
@@ -111,6 +273,7 @@ function Login({ t, role, label }: Omit<Props, "children" | "lang">) {
           ? t("Verify your number", "नंबर सत्यापित करें", "ಸಂಖ್ಯೆ ದೃಢೀಕರಿಸಿ")
           : t("Sign in to KisanQ", "KisanQ में लॉग इन करें", "KisanQ ಗೆ ಲಾಗಿನ್ ಮಾಡಿ")}
       </h2>
+      {methods}
       {sent ? (
         <>
           <p>
@@ -225,13 +388,17 @@ export function Account({ t, role, label, lang, children }: Props) {
   useEffect(() => {
     if (!db) return;
     const { data } = db.auth.onAuthStateChange((_event, session) =>
-      user(session?.user.phone_confirmed_at ? session.user.id : ""),
+      user(
+        session?.user.phone_confirmed_at || session?.user.email_confirmed_at
+          ? session.user.id
+          : "",
+      ),
     );
     return () => data.subscription.unsubscribe();
   }, []);
 
   if (uid === null) return <p role="status">…</p>;
-  if (!uid) return <Login t={t} role={role} label={label} />;
+  if (!uid) return <Login key={role} t={t} role={role} label={label} />;
   return (
     <Workspace key={uid} uid={uid} role={role} label={label} lang={lang} t={t}>
       {children}
@@ -340,7 +507,7 @@ function Workspace({ uid, t, role, lang, children }: Props & { uid: string }) {
         >
           <small>
             <ShieldCheck />
-            {t("Phone verified", "फ़ोन सत्यापित", "ಫೋನ್ ದೃಢೀಕರಿಸಲಾಗಿದೆ")}
+            {t("Account verified", "खाता सत्यापित", "ಖಾತೆ ದೃಢೀಕರಿಸಲಾಗಿದೆ")}
           </small>
           <h2>
             {profile

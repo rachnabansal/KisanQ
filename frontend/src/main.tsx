@@ -1,3 +1,5 @@
+import { Forecast } from "./Forecast";
+import { Assistant } from "./Assistant";
 import { Inbox } from "./Inbox";
 import { supabase } from "./lib/supabase";
 const Ledger = lazy(() =>
@@ -22,8 +24,6 @@ import {
   Sprout,
   Warehouse,
   ChartNoAxesCombined,
-  Users,
-  Ticket,
   Wheat,
   Search,
 } from "lucide-react";
@@ -125,11 +125,7 @@ function App() {
   }, [lang, page]);
   const find = t("Find a centre", "केंद्र खोजें", "ಕೇಂದ್ರ ಹುಡುಕಿ");
   const portal = t("Farmer portal", "किसान पोर्टल", "ರೈತ ಪೋರ್ಟಲ್");
-  const demo = t(
-    "Interactive demo · Sample data only",
-    "डेमो · केवल नमूना डेटा",
-    "ಡೆಮೊ · ಮಾದರಿ ಮಾಹಿತಿ ಮಾತ್ರ",
-  );
+
   const queue = t("Queue", "कतार", "ಸರದಿ"),
     payment = t("Payment", "भुगतान", "ಪಾವತಿ"),
     booking = t("Booking", "बुकिंग", "ಬುಕಿಂಗ್");
@@ -156,8 +152,7 @@ function App() {
       .toLowerCase()
       .includes(search.toLowerCase().trim()),
   );
-  const capacity = t("Capacity", "क्षमता", "ಸಾಮರ್ಥ್ಯ");
-  const farmers = t("Farmers", "किसान", "ರೈತರು");
+
   const links = (start: number) =>
     routes.slice(start, start + 3).map((r, i) => (
       <a
@@ -393,48 +388,14 @@ function App() {
                   <Operator t={t} />
                 ) : (
                   <>
-                    <h2>{names[page]}</h2>
-                    <small>{demo}</small>
-
-                    <div className="grid3">
-                      {[Ticket, Users, Warehouse].map((Icon, i) => {
-                        const labels = [names[1], farmers, capacity];
-                        const values = [2, 74, 120];
-                        return (
-                          <article key={i} className="card">
-                            <Icon />
-                            <p>{labels[i]}</p>
-                            <h3>{values[i]}</h3>
-                          </article>
-                        );
-                      })}
-                    </div>
-                    <section className="card detail" aria-live="polite">
-                      {
-                        <>
-                          <h3>{capacity}</h3>
-                          {["Mandya", "Mysuru"].map((n, i) => (
-                            <div key={n}>
-                              <div className="row">
-                                {n}
-                                <b>{i ? 42 : 32} / 60</b>
-                              </div>
-                              <progress
-                                max="60"
-                                value={i ? 42 : 32}
-                                aria-label={n}
-                              />
-                            </div>
-                          ))}
-                        </>
-                      }
-                    </section>
+                    <Forecast t={t} />
                   </>
                 )}
               </>
             </Account>
           </>
         )}
+        {(page === 0 || page === 3) && <Assistant t={t} />}
       </main>
       <footer className="wrap">
         <b>KisanQ</b>

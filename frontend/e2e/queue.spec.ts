@@ -165,6 +165,13 @@ test("Farmer position and operator dispatch with a synthetic camera", async ({
   await verify(page);
   await page.locator(".ticketlink").click();
   await expect(page.locator(".position")).toContainText("15 min");
+  await expect(page.locator(".position")).toContainText(
+    "Synthetic forecast · 16 min",
+  );
+  if (process.env.AI_CAPTURE)
+    await page
+      .locator(".position")
+      .screenshot({ path: process.env.AI_CAPTURE + "/wait.png" });
   await expect(page.getByText("Live updates")).toBeVisible();
   await shot("waiting");
   const qr = await page.locator(".pass > svg").screenshot();

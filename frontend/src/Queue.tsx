@@ -1,3 +1,4 @@
+import { wait } from "./ml/predict";
 import { useState, useRef, useEffect, useCallback } from "react";
 import { Camera, RefreshCw, Clock3, Users, MapPin } from "lucide-react";
 import { supabase as db } from "./lib/supabase";
@@ -154,6 +155,12 @@ export function Position({
       </h3>
       {b && status === "waiting" && (
         <>
+          {wait(b) !== null && (
+            <strong>
+              {t("Synthetic forecast", "कृत्रिम अनुमान", "ಕೃತಕ ಅಂದಾಜು")} ·{" "}
+              {wait(b)} {t("min", "मिनट", "ನಿಮಿಷ")}
+            </strong>
+          )}
           <div className="queueStats">
             <span>
               <Users size={18} />

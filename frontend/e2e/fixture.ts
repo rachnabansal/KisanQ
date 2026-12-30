@@ -1,10 +1,11 @@
 import { expect, type Page } from "@playwright/test";
-export async function fakeAuth(page: Page, registered = false) {
+export async function fakeAuth(page: Page, registered = false, email = false) {
   await page.route("**/rest/v1/rpc/**", (route) => route.fulfill({ json: [] }));
   let role = "farmer";
   const user = {
     id: "00000000-0000-4000-8000-000000000001",
-    phone_confirmed_at: new Date().toISOString(),
+    email_confirmed_at: email ? new Date().toISOString() : undefined,
+    phone_confirmed_at: email ? undefined : new Date().toISOString(),
     aud: "authenticated",
     role: "authenticated",
     app_metadata: {},
@@ -20,7 +21,13 @@ export async function fakeAuth(page: Page, registered = false) {
     if (url.pathname.endsWith("/otp")) return route.fulfill({ json: {} });
     if (url.pathname.endsWith("/logout")) return route.fulfill({ status: 204 });
     if (url.pathname.endsWith("/user")) return route.fulfill({ json: user });
-    if (!url.pathname.endsWith("/verify")) return route.abort();
+    if (email && url.pathname.endsWith("/signup"))
+      return route.fulfill({ json: { ...user, email_confirmed_at: null } });
+    if (
+      !(email && url.pathname.endsWith("/token")) &&
+      !url.pathname.endsWith("/verify")
+    )
+      return route.abort();
     if (!registered && attempts++ === 0)
       return route.fulfill({
         status: 403,

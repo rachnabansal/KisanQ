@@ -1,3 +1,4 @@
+import { load as forecast } from "./ml/predict";
 import { Position } from "./Queue";
 import { useState, useEffect } from "react";
 import { QRCodeSVG } from "qrcode.react";
@@ -99,13 +100,15 @@ export function Visits({ initial, t, lang }: Props) {
     ) ||
     days[0];
   const today = matching.filter((s) => day(s.starts_at) === selectedDate);
-  const best = today
-    .filter((s) => !s.mine && s.remaining > 0)
-    .sort(
-      (a, b) =>
-        b.remaining / b.capacity - a.remaining / a.capacity ||
-        Date.parse(a.starts_at) - Date.parse(b.starts_at),
-    )[0];
+  const now = Date.now();
+  const eligible = today.filter((s) => !s.mine && s.remaining > 0);
+  const supported = eligible.every((s) => forecast(s, now) !== null);
+  const rank = (s: Slot) =>
+    supported ? forecast(s, now)! : 1 - s.remaining / s.capacity;
+  const best = eligible.sort(
+    (a, b) =>
+      rank(a) - rank(b) || Date.parse(a.starts_at) - Date.parse(b.starts_at),
+  )[0];
   const selected = today.find(
     (s) => s.slot_id === choice && !s.mine && s.remaining > 0,
   );
@@ -395,9 +398,9 @@ export function Visits({ initial, t, lang }: Props) {
                     </label>
                     <p>
                       {t(
-                        "Times in IST · We recommend the least crowded slot.",
-                        "भारतीय समय · कम भीड़ वाला समय सुझाया गया है",
-                        "ಭಾರತೀಯ ಸಮಯ · ಕಡಿಮೆ ಜನದಟ್ಟಣೆಯ ಸಮಯ ಸೂಚಿಸಲಾಗಿದೆ",
+                        "IST · Lowest forecast load, or lowest booked share when unavailable.",
+                        "भारतीय समय · कम अनुमानित भीड़ या कम बुकिंग का सुझाव",
+                        "ಭಾರತೀಯ ಸಮಯ · ಕಡಿಮೆ ಅಂದಾಜು ಅಥವಾ ಕಡಿಮೆ ಬುಕಿಂಗ್ ಸಲಹೆ",
                       )}
                     </p>
                     <div className="pair">
@@ -426,6 +429,16 @@ export function Visits({ initial, t, lang }: Props) {
                                   " " +
                                   t("available", "उपलब्ध", "ಲಭ್ಯ")}
                           </span>
+                          {eligible.includes(s) && supported && (
+                            <small>
+                              {t(
+                                "Synthetic forecast",
+                                "कृत्रिम अनुमान",
+                                "ಕೃತಕ ಅಂದಾಜು",
+                              )}{" "}
+                              · {Math.round(rank(s) * 100)}%
+                            </small>
+                          )}
                           {best === s && (
                             <strong>
                               {t("Recommended", "सुझाव", "ಶಿಫಾರಸು")}

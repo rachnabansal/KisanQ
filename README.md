@@ -22,9 +22,17 @@ Open [the demo](http://127.0.0.1:5174/demo/) using the exact loopback address. A
 
 [Queue walkthrough](codex-evidence/stages/05-test.md#phase-6) · [Queue migration notes](docs/supabase.md#queue-setup)
 
-The operator queue desk requires migration 003. The admin overview still uses sample data.
+The operator queue desk requires migration 003. The admin forecast reads upcoming slot counts through migration 002.
 
-A multilingual farmer procurement app. Centre search is public and requires the configured backend. Farmers with a verified phone and profile can book, reschedule, cancel and print QR tickets against the configured database. [Sign-in walkthrough](codex-evidence/stages/05-test.md#phase-4) · [Booking walkthrough](codex-evidence/stages/05-test.md#phase-5).
+## Email and phone access
+
+In Farmer choose Email → Register with email, use at least eight characters, confirm the inbox link, then return to Farmer and sign in to complete the profile. Enable Email in Supabase Auth with confirmations and allow the exact app root URL in redirect settings for each environment. Check delivery with a test mailbox before launch. Staff need preassigned profiles. Phone OTP remains available when SMS is configured. A separate email signup has its own identity and history. SMS requires a verified phone.
+
+## Local predictions
+
+Run `uv run --locked --group ml python ../ml/train.py` from backend to regenerate the synthetic history, coefficients and [metrics](codex-evidence/verification/phase9/metrics.json). Rebuild the frontend after training. Run `npm.cmd run test:ui` from frontend to exercise forecasts, multilingual help and email using isolated fixtures. See the [evaluation](codex-evidence/stages/05-test.md#phase-9) for assumptions. Predictions are experimental. No centre outcomes were used.
+
+A multilingual farmer procurement app. Centre search is public and requires the configured backend. Farmers with a verified phone or email and a completed profile can book, reschedule, cancel and print QR tickets against the configured database. [Sign-in walkthrough](codex-evidence/stages/05-test.md#phase-4) · [Booking walkthrough](codex-evidence/stages/05-test.md#phase-5).
 
 ![KisanQ landing page](codex-evidence/verification/ui/home.png)
 

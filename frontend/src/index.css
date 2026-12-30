@@ -831,3 +831,40 @@ button:disabled {
     padding: 8px;
   }
 }
+.methods {
+  display: flex;
+  gap: 4px;
+  padding: 5px;
+  background: #eef3eb;
+  border-radius: 14px;
+}
+.methods button {
+  flex: 1;
+  border-radius: 10px;
+  padding: 12px;
+  font-weight: 700;
+}
+.methods button[aria-pressed="true"] {
+  background: #18553c;
+  color: white;
+}
+.auth label > input {
+  width: 100%;
+  min-width: 0;
+}
+.auth button:not(.btn) {
+  min-height: 44px;
+}
+.help p {
+  padding: 16px;
+  background: #edf6e9;
+  border-radius: 12px;
+  line-height: 1.6;
+}
+.detail article {
+  border-top: 1px solid #dae5da;
+  padding-top: 18px;
+}
+.detail article .row {
+  flex-wrap: wrap;
+}

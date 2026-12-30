@@ -57,9 +57,25 @@ test("Navigation and demo workflows", async ({ page }) => {
 
   await page.setViewportSize({ width: 1280, height: 920 });
   await capture("operator");
+  await page.route("**/rest/v1/rpc/slot_options", (r) =>
+    r.fulfill({
+      json: [0, 14].map((remaining, i) => ({
+        slot_id: String(i),
+        centre: ["Mandya", "Mysuru"][i],
+        crop: "Paddy",
+        capacity: 20,
+        remaining,
+        starts_at: new Date(Date.now() + 86400000).toISOString(),
+      })),
+    }),
+  );
   setRole("admin");
   await page.locator(".tabs a").last().click();
   await expect(page.locator("progress")).toHaveCount(2);
+  if (process.env.AI_CAPTURE)
+    await page
+      .locator(".detail:has(progress)")
+      .screenshot({ path: process.env.AI_CAPTURE + "/forecast.png" });
   await capture("admin");
   for (const width of [320, 390, 810, 1050, 1440]) {
     await page.setViewportSize({ width, height: 844 });
