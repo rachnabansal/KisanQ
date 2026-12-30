@@ -169,3 +169,41 @@ The opt-in switch is stored in the test database. The simulation caption disting
 Marking all updates read clears the unread filter results. The browser test also checks persistence after reload.
 
 ![Cleared unread list](../verification/phase8/read.png)
+
+## Phase 9
+
+Tested main revision 3d7607041bb4fdcafa377ae7061c24ba7fa17937. Codex, GPT-6 family. Exact model ID and reasoning effort setting unavailable. No observed effort change.
+
+> Let's proceed with Phase 9 – AI and Machine Learning as recommended. Use synthetic historical data to train and evaluate the models. Update the Codex evidence pack with screenshots and evaluation metrics, and publish the changes to GitHub.
+
+> Can you add alongwith Phone one more authentication provider like Email
+
+### Decisions and evaluation
+
+Followed AGENTS.md, README and Supabase notes. Used the local CLI, locked scikit-learn group and screenshot skill with Playwright. No subagents or cloud training. Small Ridge models run in the browser from exported coefficients. No farmer data enters training. The assistant matches character trigrams against labeled examples locally and returns curated guidance. It cannot read account status.
+
+From backend run `uv run --locked --group ml python ../ml/train.py`. Seed 1837 generates 180 days. Fit on Jan 1 through May 24, 2025 and evaluate once per example on May 25 through June 29. The ignored synthetic history is reproducible. The [metrics file](../verification/phase9/metrics.json) includes RMSE, R² and 90th percentile errors. Load errors there are fractions. Wait metrics precede display rounding.
+
+| Test | Training / held out | Prior rule | Model |
+| --- | --- | --- | --- |
+| Wait MAE in minutes | 11,520 / 2,880 | 11.41 | 5.75 |
+| Arrival share MAE in percentage points | 1,728 / 432 | 11.89 | 6.89 |
+| Least loaded or tied among eligible pairs | 212 test pairs | 85.38% | 88.21% |
+
+The queue simulator assigns visits to the next available counter with random service durations and daily pace. The five-minute baseline differs from the simulated average service time, which favors learning that difference. The model uses queue depth, counter count and baseline. Above 30 ahead or five counters the app keeps the rule alone. Slot simulation varies booking lead, demand, capacity, time of day, weekends and attendance. Only snapshot fill, lead and calendar features enter the model. Same-day centre and crop pairs exclude full options. Earlier wins ties. Outside 0–7 days or 15–25 capacity the booking view uses booked share. Admin staffing advice uses an illustrative 80% threshold. No automated dispatch. Validate with real centre outcomes before operational reliance.
+
+Six help intents matched all 18 held-out questions in English, Hindi and Kannada. Three unrelated prompts correctly fell back. These short variants overlap training vocabulary and do not establish general language accuracy.
+
+### Verification and review
+
+The first build exposed a shadowed forecast import. The first browser run required a JSON import attribute. Fixed both and mocked centre discovery in the email fixture. [Final output](../verification/phase9/checks.txt) covers database npm.cmd test (3), backend uv run python -m pytest -q (5), frontend npm.cmd run build, test:ui (6) and test:demo (2). Includes centre isolation, role checks, signup confirmation prompt and password session refresh. Set AI_CAPTURE to ../codex-evidence/verification/phase9 in frontend before test:ui to refresh captures.
+
+Reviewed synthetic browser fixtures at the tested revision.
+
+![Blank email form alongside Phone](../verification/phase9/email.png)
+![Local payment guidance without account lookup](../verification/phase9/assistant.png)
+![Queue model alongside the five-minute rule](../verification/phase9/wait.png)
+![Lower predicted occupancy recommended and full slot excluded](../verification/phase9/slots.png)
+![Admin outlook sorted by predicted arrivals as a share of capacity](../verification/phase9/forecast.png)
+
+Hosted settings indicated email enabled with confirmation required. No real signup, delivery, redirect, SMS or deployment test. No schema or hosted writes. User action for production is to verify redirect URLs and mailbox delivery. Separate identities retain separate histories. Roll back by reverting 3d76070 to restore 782c456 application behaviour.

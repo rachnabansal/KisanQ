@@ -1,5 +1,11 @@
 # KisanQ evidence manifest
 
+## Phase 9 · Forecasts and email access · main · 3d76070
+
+[Stage log and five reviewed screenshots](stages/05-test.md#phase-9) · [Synthetic evaluation](verification/phase9/metrics.json) · [Test and build output](verification/phase9/checks.txt) · [Training](../ml/train.py) · [Browser inference](../frontend/src/ml) · [Email and language tests](../frontend/e2e/phase9.spec.ts)
+
+Codex integrated email alongside phone and tested local forecasts against the booking and queue rules. Mean absolute errors on synthetic holdouts were 5.75 minutes and 6.89 percentage points. Real-world performance and inbox delivery remain unverified.
+
 ## Phase 8 · Notifications and hosted rollout · main · 905eb87
 
 [Three reviewed screenshots and rollout observations](stages/05-test.md#phase-8) · [Test log](verification/phase8-checks.txt) · [Inbox and consent tests](../database/notifications.test.mjs) · [Provider tests](../backend/tests/test_notifications.py) · [Worker guide](../docs/supabase.md#notifications)

@@ -1,0 +1,57 @@
+{
+  "synthetic": true,
+  "seed": 1837,
+  "numpy": "2.6.0",
+  "sklearn": "1.10.0",
+  "train": [
+    "2025-01-01",
+    "2025-05-24"
+  ],
+  "test": [
+    "2025-05-25",
+    "2025-06-29"
+  ],
+  "wait": {
+    "training_rows": 11520,
+    "test_rows": 2880,
+    "ridge": {
+      "mae": 5.7511,
+      "rmse": 9.7269,
+      "r2": 0.9606,
+      "p90_absolute_error": 14.2048
+    },
+    "baseline": {
+      "mae": 11.4132,
+      "rmse": 19.4857,
+      "r2": 0.8421,
+      "p90_absolute_error": 29.6906
+    }
+  },
+  "load": {
+    "training_rows": 1728,
+    "test_rows": 432,
+    "ridge": {
+      "mae": 0.0689,
+      "rmse": 0.0898,
+      "r2": 0.7426,
+      "p90_absolute_error": 0.1523
+    },
+    "baseline": {
+      "mae": 0.1189,
+      "rmse": 0.1599,
+      "r2": 0.1839,
+      "p90_absolute_error": 0.2667
+    }
+  },
+  "recommendation": {
+    "pairs": 212,
+    "model": {
+      "optimal_or_tied": 0.8821,
+      "mean_excess_load_pp": 0.899
+    },
+    "capacity_rule": {
+      "optimal_or_tied": 0.8538,
+      "mean_excess_load_pp": 1.615
+    }
+  }
+}
