@@ -1,6 +1,10 @@
 # KisanQ
 
+A farmer can book a delivery window, see a queue estimate after check-in and follow the inspection and payment record. Operators dispatch by arrival order. Administrators can see where expected arrivals may require more staffing.
+
 **[Try the live reviewer demo](https://kisanq.pages.dev/demo/)** · [Open KisanQ](https://kisanq.pages.dev/) · [API health](https://kisanq-api.onrender.com/api/v1/health) · [Review the evidence](codex-evidence/SUMMARY.md)
+
+[Watch the captioned demo](https://raw.githubusercontent.com/rachnabansal/KisanQ/main/docs/KisanQ.webm) · [Transcript](docs/walkthrough.md) · [Submission brief](docs/submission.md) · [System and database diagrams](docs/architecture.md)
 
 ![Reviewer booking and queue simulation](codex-evidence/verification/phase10/farmer.png)
 
@@ -79,7 +83,7 @@ npm.cmd ci
 npm.cmd run dev
 ```
 
-Open http://localhost:5173 and select Centres to check connectivity. Vite proxies /api to port 8000. API docs are at http://127.0.0.1:8000/docs. Production hosting will need an equivalent /api route.
+Open http://localhost:5173 and select Centres to check connectivity. Vite proxies /api to port 8000. API docs are at http://127.0.0.1:8000/docs. The published frontend uses a separate Render API origin with a public directory fallback.
 
 For the UI tests run `npm.cmd run build` then `npm.cmd run test:ui` in frontend with Chrome installed. The tests provide a local directory fixture.
 
@@ -87,9 +91,9 @@ For the UI tests run `npm.cmd run build` then `npm.cmd run test:ui` in frontend 
 
 - frontend/src contains React pages grouped by farmer, operator and admin, shared components, hooks, services, translations and the Supabase client.
 - backend/app holds FastAPI routes, settings, models, schemas and services. Run `uv run python -m pytest -q` from backend.
-- database holds future PostgreSQL migrations and seed data.
-- ml holds notebooks, local datasets and trained models. Use `uv run --group ml` from backend for ML scripts.
-- docs and tests are reserved for design notes and end-to-end tests.
+- database holds PostgreSQL migrations, test fixtures and seed data.
+- ml contains the training script. Generated browser weights are in frontend/src/ml. Use `uv run --group ml` from backend for ML scripts.
+- docs contains the reviewer guide, design and release notes. Browser tests live in frontend/e2e and frontend/demo-tests.
 
 Run `npm.cmd run build` in frontend to check TypeScript and generate the PWA in dist. The Workbox glob override resolves npm audit findings. Recheck it when upgrading Workbox.
 

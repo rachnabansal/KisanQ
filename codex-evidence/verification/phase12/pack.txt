@@ -1,0 +1,3 @@
+PASS: 18 Markdown files, 260 local link paths, eight stage logs
+PASS: submission documents, video signature, synthetic chronological split
+This check excludes URL reachability, anchors and video playback.

@@ -15,3 +15,7 @@ Repeat verification. Use a local PowerShell runner.
 Ran all three checks in sequence. The runner stops on failure. No hosted CI or scheduled monitoring has run.
 
 [Source](../../scripts/verify.ps1) · [Local verification](../verification/local.txt) · [Metadata and recovery](../SUMMARY.md)
+
+## Phase 12 submission
+
+Main at 66c1f40 · M1 · [Exact request and capability record](../exports/phase12.md). Run python scripts/check_submission.py from the root with Python 3.13. It validates local paths, eight logs, split chronology and media signature. [Output](../verification/phase12/pack.txt). Use the [release guide](../../docs/release.md) for live checks.

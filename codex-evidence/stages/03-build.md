@@ -55,3 +55,7 @@ After one simulated call, the counter advances to KQ–019 and two tokens remain
 The two centre bars show how 74 demo farmers are distributed across 120 places.
 
 ![Admin capacity](../verification/ui/admin.png)
+
+## Phase 12 submission
+
+Main at 66c1f40 · M1 · [Exact request and capability record](../exports/phase12.md). Produced a [captioned walkthrough](../../docs/KisanQ.webm) and [text version](../../docs/walkthrough.md) from the public simulation. No live records or application code changes.

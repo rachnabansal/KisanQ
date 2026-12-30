@@ -1,5 +1,42 @@
 # KisanQ evidence manifest
 
+**[Try the demo](https://kisanq.pages.dev/demo/) · [Video](../docs/KisanQ.webm) · [Submission brief](../docs/submission.md) · [Public app](https://kisanq.pages.dev/) · [Commit history](https://github.com/rachnabansal/KisanQ/commits/main/)**
+
+## Phase 12 · Judge's guide
+
+The weights come from the supplied rubric. The deployed app is [af713a6](https://github.com/rachnabansal/KisanQ/commit/af713a6). Phase 12 repeated the checks on [66c1f40](https://github.com/rachnabansal/KisanQ/commit/66c1f40), which added release evidence and live tests. This submission changes only documentation, media and offline verification.
+
+| Criterion | Weight | What to inspect |
+| --- | ---: | --- |
+| Lifecycle coverage and depth | 30 | Follow the [eight stages](#lifecycle-trace) from the initial brief through the public release and repeatable checks. |
+| Codex capability use and fit | 25 | [Repository instructions](../AGENTS.md), [session](exports/phase12.md), [SQL access tests](../database/schema.test.mjs), [browser automation](../frontend/e2e/reviewer.spec.ts) and [recording review](verification/phase12/media.md). The owner controlled sign-ins and approvals. |
+| Model and reasoning-effort discipline | 20 | [Observed settings](#observed-settings) and [stage logs](stages). The app's [training](../ml/train.py) and [evaluation](verification/phase9/metrics.json) are distinct from Codex model use. |
+| Working result and engineering craft | 15 | [Final checks](verification/phase12/checks.txt), [access boundaries](../database/procurement.test.mjs), [deployment and rollback](../docs/release.md), [mobile evidence](verification/phase10/mobile.png) and [diagrams](../docs/architecture.md). |
+| Problem worth solving and originality | 10 | Compare [slot choice](verification/phase10/farmer.png), [staffing simulation](verification/phase10/operator.png) and [centre workload](verification/phase10/admin.png). [Pilot measures](../docs/architecture.md#what-a-centre-pilot-should-measure) identify outcomes that need field testing. |
+
+## Lifecycle trace
+
+Phase 12 has one [exact request](exports/phase12.md#exact-request). Earlier prompts and artifacts are indexed below by release.
+
+| Stage | Goal and prompt intent | Model / effort | Decision and evidence |
+| --- | --- | --- | --- |
+| [Understand](stages/01-understand.md) | Reduce waiting and uncertainty | M1 | Separate appointment planning from arrival order in the [brief](../docs/submission.md). |
+| [Plan](stages/02-plan.md) | Choose a stack and access model | M1 | [Diagrams](../docs/architecture.md) show identity, data ownership and the independent demo. |
+| [Build](stages/03-build.md) | Implement bookings, dispatch, inspection and payments | M1 | [Database migrations](../database/migrations), [app](../frontend/src) and [demo](../frontend/demo) separate hosted workflows from fictional data. |
+| [Debug](stages/04-debug.md) | Diagnose signup, layout and launch errors | M1 | [Throttling retry](stages/05-test.md#signup-retry) and [release verification](stages/07-ship.md#public-release) document failures and retests. |
+| [Test](stages/05-test.md) | Check access, role flows and public links | M1 | [20 local tests and two public checks](verification/phase12/checks.txt). |
+| [Review](stages/06-review.md) | Protect accounts and inspect the walkthrough | M1 | [Transcript](../docs/walkthrough.md) and [media review](verification/phase12/media.md). |
+| [Ship](stages/07-ship.md) | Publish an accessible challenge entry | M1 | [Live reviewer path](https://kisanq.pages.dev/demo/) and [recovery instructions](../docs/release.md). |
+| [Automate](stages/08-automate.md) | Make checks repeatable | M1 | [Offline checker](../scripts/check_submission.py), [report](verification/phase12/pack.txt) and [browser checks](../frontend/e2e/reviewer.spec.ts). |
+
+## Observed settings
+
+M1 means Codex, GPT-6 family. Exact model ID and reasoning effort were unavailable. No model or effort changes were observed, so there are no recorded escalation decisions. No subagents or Codex cloud sessions are claimed. Historical notes apply to their original revisions.
+
+Used deterministic SQL tests for capacity, centre isolation and finality. Used browser checks for role transitions, reload and mobile layout. Chose local predictions to avoid sending farmer questions or queue details to an external model. Reported model accuracy applies to simulations. The account-free reviewer path cannot establish hosted authentication behaviour.
+
+---
+
 ## Phase 10 and hosting · main · af713a6
 
 [Live reviewer demo](https://kisanq.pages.dev/demo/) · [Application](https://kisanq.pages.dev/) · [API health](https://kisanq-api.onrender.com/api/v1/health) · [Release checklist](../docs/release.md)
@@ -91,16 +128,16 @@ Branch main · tested source `762d82d5cada75ef42f3bda0c97897d604d1db16`. The evi
 - [Curated session](exports/session.md) maps prompts to stages 1–8.
 - [Command output](verification/local.txt) covers stages 3–6 and 8. Run [verify.ps1](../scripts/verify.ps1) after installing dependencies.
 
-## Release checklist
+## Historical checklist at the original baseline
 
 - [x] Check local revision, ignored environment files, evidence links and logs.
 - [x] Review and caption five desktop and mobile screenshots.
 - [x] Connect hosted Supabase, seed demo data and verify public reads and anonymous denials.
 - [ ] Verify authenticated sessions, Realtime event delivery and concurrent bookings.
-- [ ] Check the [public repository](https://github.com/rachnabansal/KisanQ) against the submitted release. No public app deployment yet.
+- [x] The subsequent [public release](stages/07-ship.md#public-release) is available on Cloudflare Pages.
 
 For local recovery use a fresh checkout of the tested baseline. See [hosted recovery](../docs/supabase.md).
 
-[Local AI validation scenario](stages/05-test.md#role-scenario) · ba60075 · local only
+[Local AI validation scenario](stages/05-test.md#role-scenario) · ba60075 · initially local, published with Phase 10
 
-[Email throttling and retry](stages/05-test.md#signup-retry) · d2bbfb5 · local only
+[Email throttling and retry](stages/05-test.md#signup-retry) · d2bbfb5 · initially local, published with Phase 10

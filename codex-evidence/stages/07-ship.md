@@ -35,3 +35,7 @@ Published application af713a6 from main using Cloudflare Pages direct upload (25
 [Public app](https://kisanq.pages.dev/) · [Demo](https://kisanq.pages.dev/demo/) · [API health](https://kisanq-api.onrender.com/api/v1/health) · [Rebuild and rollback](../../docs/release.md)
 
 This is the first public release. If recovery is necessary before a previous deployment exists, redeploy the tested artifacts or withdraw the affected site, and restore the previous localhost Auth destination if appropriate. No schema changes were made.
+
+## Phase 12 submission
+
+Main at 66c1f40 · M1 · [Exact request and capability record](../exports/phase12.md). The [submission brief](../../docs/submission.md) links the public app, isolated demo, repository, evidence and recording. Public GitHub publication was authorized. Portal submission remains with the owner. Reverting the Phase 12 documentation commit leaves the deployment unchanged.

@@ -240,3 +240,7 @@ Reviewed public screenshots from the production Playwright journey. These use th
 ![Mandya filter on a 390 pixel screen shows 45 of 60 booked](../verification/phase10/mobile.png)
 
 The forecast difference is simulated. Receipt actions use separate historical visits. No real payment, SMS, email confirmation, authenticated multi-session queue or staff sign-in was exercised on the public release.
+
+## Phase 12 submission
+
+Main at 66c1f40 · M1 · [Exact request and capability record](../exports/phase12.md). Repeated the required database, backend and frontend checks, both fixture suites and the public browser checks. [Results](../verification/phase12/checks.txt) include 20 local tests and two live checks. No live sign-in was required.
